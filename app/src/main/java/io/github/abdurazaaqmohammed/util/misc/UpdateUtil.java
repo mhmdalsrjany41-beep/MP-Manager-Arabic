@@ -198,7 +198,6 @@ public class UpdateUtil {
             }
             if (best != null) return best;
         }
-        }
         return null;
     }
 
