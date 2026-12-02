@@ -55,7 +55,7 @@
                         android:text="@string/shortcut_reset_all" />
                 </LinearLayout>
 
-                <TextView
+                <TextView android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/shortcuts_subtitle"
@@ -179,7 +179,7 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="4dp" />
 
-                <TextView
+                <TextView android:visibility="gone"
                     android:id="@+id/cacheSizeText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

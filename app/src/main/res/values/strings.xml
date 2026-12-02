@@ -2872,4 +2872,5 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="archive_password_protected_notice">This archive is password-protected</string>
     <string name="enter">Enter</string>
     <string name="password_saved_for_session">Password saved for this session</string>
+    <string name="folder_items_count">%d items</string>
 </resources>

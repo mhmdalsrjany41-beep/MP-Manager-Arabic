@@ -13,7 +13,7 @@
         android:paddingTop="16dp"
         android:paddingBottom="8dp">
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/il2cpp_dump_desc"
@@ -36,7 +36,7 @@
                 tools:ignore="LabelFor" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
+        <TextView android:visibility="gone"
             android:id="@+id/il2cpp_target_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/il2cpp_provider_label" />
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/il2cpp_provider_hint"
@@ -90,14 +90,14 @@
                 android:text="@string/sign_set" />
         </LinearLayout>
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/il2cpp_output_hint"
             android:textAppearance="?attr/textAppearanceBodySmall" />
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

@@ -8,6 +8,7 @@ import io.github.abdurazaaqmohammed.data.prefs.UiPrefs;
 
 
 import android.content.Context;
+import io.github.abdurazaaqmohammed.MPManager.R;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 
@@ -328,7 +329,7 @@ public class FileIconLoader {
         } else {
             detail.setVisibility(View.VISIBLE);
             String date = modified > 0 || !directory ? UiPrefs.formatDate(datePattern, modified) : "";
-            detail.setText(directory ? date : date + " " + FileSize.getHumanReadableFileSize(size));
+            detail.setText(directory ? date : FileSize.getHumanReadableFileSize(size) + " " + date);
         }
     }
 
@@ -344,11 +345,7 @@ public class FileIconLoader {
             fileIconView.setImageDrawable(cachedFolderIcon);
             fileDateView.setVisibility(View.VISIBLE);
             applyDateTextSize(fileDateView);
-            StringBuilder sb = new StringBuilder(UiPrefs.formatDate(datePattern, zipEntry.getLastModified()));
-            if (!"never".equals(folderSizeMode)) {
-                sb.append(' ').append(FileSize.getHumanReadableFileSize(zipEntry.getSize()));
-            }
-            fileDateView.setText(sb);
+            fileDateView.setText(UiPrefs.formatDate(datePattern, zipEntry.getLastModified()));
         } else if (zipEntry.isDirectory()) {
             fileIconView.setImageDrawable(cachedFolderIcon);
             fileDateView.setVisibility(View.INVISIBLE);
@@ -359,10 +356,11 @@ public class FileIconLoader {
             setupZipThumbnailAsync(zipEntry, fileIconView);
             fileDateView.setVisibility(View.VISIBLE);
             applyDateTextSize(fileDateView);
-            StringBuilder sb = new StringBuilder(UiPrefs.formatDate(datePattern, zipEntry.getLastModified()));
+            StringBuilder sb = new StringBuilder();
             if (!"never".equals(folderSizeMode)) {
-                sb.append(' ').append(FileSize.getHumanReadableFileSize(zipEntry.getSize()));
+                sb.append(FileSize.getHumanReadableFileSize(zipEntry.getSize())).append(' ');
             }
+            sb.append(UiPrefs.formatDate(datePattern, zipEntry.getLastModified()));
             fileDateView.setText(sb);
         }
     }
@@ -513,8 +511,8 @@ public class FileIconLoader {
                     if (perms != null) {
                         fileDateView.setVisibility(View.VISIBLE);
                         applyDateTextSize(fileDateView);
-                        fileDateView.setText(new StringBuilder(perms)
-                                .append(' ').append(FileSize.getHumanReadableFileSize(0)));
+                        fileDateView.setText(new StringBuilder(FileSize.getHumanReadableFileSize(0))
+                                .append(' ').append(perms));
                     } else {
                         fileDateView.setVisibility(View.INVISIBLE);
                     }
@@ -542,8 +540,8 @@ public class FileIconLoader {
     private void showFileStats(File file, TextView view, long size, long mtime) {
         view.setVisibility(View.VISIBLE);
         applyDateTextSize(view);
-        view.setText(new StringBuilder(detailPrefix(file, mtime))
-                .append(' ').append(FileSize.getHumanReadableFileSize(size)));
+        view.setText(new StringBuilder(FileSize.getHumanReadableFileSize(size))
+                .append(' ').append(detailPrefix(file, mtime)));
     }
 
     /**
@@ -1008,6 +1006,7 @@ public class FileIconLoader {
      * then remaining folders in chunked low-priority slices.
      */
     public void prefetchListingSizes(Object[] values) {
+        if (true) return;
         if (cancelled || isInZip || values == null || values.length == 0) return;
         final int mode = UiPrefs.folderSizeMode(context);
         if (mode == UiPrefs.FOLDER_SIZE_NONE) return;
@@ -1233,43 +1232,47 @@ public class FileIconLoader {
         });
     }
 
+    private static final Map<String, Integer> itemCountCache = new ConcurrentHashMap<>();
+
+    private String folderLine(int count, String dateStr) {
+        String c = context.getString(R.string.folder_items_count, count);
+        return dateStr == null || dateStr.isEmpty() ? c : c + " " + dateStr;
+    }
+
     private void showFolderSizeAndDate(File file, TextView fileDateView, String dateStr) {
         fileDateView.setVisibility(View.VISIBLE);
         applyDateTextSize(fileDateView);
+        pendingFolderRows.remove(fileDateView);
         if (file == null) {
-            pendingFolderRows.remove(fileDateView);
             fileDateView.setText(dateStr);
             return;
         }
-        int mode = UiPrefs.folderSizeMode(context);
-        if (mode == UiPrefs.FOLDER_SIZE_NONE) {
-            pendingFolderRows.remove(fileDateView);
-            fileDateView.setText(dateStr);
-            return;
-        }
-        String path = file.getAbsolutePath();
-        if (mode == UiPrefs.FOLDER_SIZE_USER && !isUserStorage(path)) {
-            pendingFolderRows.remove(fileDateView);
-            fileDateView.setText(dateStr);
-            return;
-        }
-        Long cached = DirSizeCache.peek(file);
+        final String path = file.getAbsolutePath();
+        Integer cached = itemCountCache.get(path);
         if (cached != null) {
-            pendingFolderRows.remove(fileDateView);
             fileDateView.setTag(null);
-            fileDateView.setText(new StringBuilder(dateStr).append(' ').append(FileSize.getHumanReadableFileSize(cached)));
+            fileDateView.setText(folderLine(cached, dateStr));
             return;
         }
         fileDateView.setText(dateStr);
-        if (!shouldMeasureFolder(file, mode) || DirSizeCache.isInCooldown(path)) {
-            pendingFolderRows.remove(fileDateView);
-            return;
-        }
         fileDateView.setTag(path);
-        pendingFolderRows.put(fileDateView, new PendingFolderRow(file, path, dateStr));
-        if (DirSizeCache.isReady() && !DirSizeCache.isInFlight(path)) {
-            enqueueScrollFolder(file);
-        }
+        folderSizeService.execute(() -> {
+            int n = -1;
+            try {
+                String[] names = file.list();
+                if (names != null) n = names.length;
+            } catch (Exception ignored) {
+            }
+            if (n < 0) return;
+            itemCountCache.put(path, n);
+            final int count = n;
+            AppExecutors.runOnUiIfAlive(context, () -> {
+                if (path.equals(fileDateView.getTag())) {
+                    fileDateView.setTag(null);
+                    fileDateView.setText(folderLine(count, dateStr));
+                }
+            });
+        });
     }
 
     private static final int SIZE_WALK_MAX_ENTRIES = 20000;

@@ -2815,4 +2815,5 @@
 <string name="sqlite_saved_to_original">تم حفظ قاعدة البيانات في موقعها الأصلي</string>
 <string name="sqlite_save_failed">تعذّر حفظ قاعدة البيانات: %1$s</string>
 <string name="shizuku_root_data_unavailable">لا يستطيع Shizuku ADB shell قراءة هذا المجلد النظامي على هذا الإصدار من أندرويد. شغّل Shizuku بصلاحية الروت أو بدّل إلى وضع الروت لتصفحه.</string>
+    <string name="folder_items_count">%d عنصر</string>
 </resources>

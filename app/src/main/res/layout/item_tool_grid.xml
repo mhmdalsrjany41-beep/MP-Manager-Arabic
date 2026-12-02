@@ -36,7 +36,7 @@
             android:textAppearance="?attr/textAppearanceTitleSmall"
             android:textColor="?attr/colorOnSurface" />
 
-        <TextView
+        <TextView android:visibility="gone"
             android:id="@+id/tool_subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

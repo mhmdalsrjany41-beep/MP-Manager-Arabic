@@ -33,7 +33,6 @@
         android:defaultValue="true"
         android:icon="@drawable/ic_grid"
         android:key="show_grid_lines"
-        android:summary="@string/pref_show_grid_lines_summary"
         android:title="@string/pref_show_grid_lines_title"
         app:widgetLayout="@layout/layout_material_switch" />
 

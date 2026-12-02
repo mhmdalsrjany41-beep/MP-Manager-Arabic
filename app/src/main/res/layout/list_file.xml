@@ -20,7 +20,6 @@
             android:id="@+id/fileIcon"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:contentDescription="@string/file_icon"
             android:layout_gravity="center_vertical"/>
 
         <ImageView
@@ -28,7 +27,6 @@
             android:layout_width="18dp"
             android:layout_height="18dp"
             android:layout_gravity="bottom|end"
-            android:contentDescription="@string/app_icon"
             android:visibility="gone" />
         <ImageView
             android:id="@+id/rowFolderPin"
@@ -37,7 +35,6 @@
             android:layout_gravity="top|end"
             android:src="@drawable/keep_24px"
             android:tint="?attr/colorPrimary"
-            android:contentDescription="@string/pinned_folder"
             android:visibility="gone" />
     </FrameLayout>
 
@@ -54,7 +51,6 @@
             android:textColor="?attr/colorOnSurface"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:contentDescription="@string/filename"/>
 
         <TextView
             android:id="@+id/fileDate"
@@ -62,7 +58,6 @@
             android:layout_height="wrap_content"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="11sp"
-            android:contentDescription="@string/file_info_cd"/>
     </LinearLayout>
 
 </LinearLayout>

@@ -13,7 +13,7 @@
         android:paddingTop="16dp"
         android:paddingBottom="8dp">
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/frida_gadget_desc"
@@ -36,7 +36,7 @@
                 tools:ignore="LabelFor" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -101,7 +101,7 @@
             android:layout_marginTop="8dp"
             android:text="@string/frida_debug_log_label" />
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/frida_debug_log_hint"
@@ -127,7 +127,7 @@
                 android:text="@string/sign_set" />
         </LinearLayout>
 
-        <TextView
+        <TextView android:visibility="gone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
