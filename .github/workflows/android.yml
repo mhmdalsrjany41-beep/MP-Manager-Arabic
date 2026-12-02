@@ -15,12 +15,19 @@ jobs:
       - name: Patch incompatible Material attribute
         run: |
           grep -rl "android.R.attr.colorPrimaryContainer" --include=*.java . | xargs -r sed -i 's/android\.R\.attr\.colorPrimaryContainer/com.google.android.material.R.attr.colorPrimary/g'
-      - name: Build
+      - name: Build all variants
         run: |
           chmod +x gradlew
-          ./gradlew assembleFullDebug --no-daemon -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8"
+          G="./gradlew assembleFullDebug --no-daemon -Dorg.gradle.jvmargs=-Xmx4g"
+          mkdir -p out
+          sed -i 's/^\(\s*\)multiDexEnabled true/\1multiDexEnabled true\n\1ndk { abiFilters "arm64-v8a" }/' app/build.gradle
+          $G
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) out/MP-Manager-Arabic-arm64.apk
+          sed -i 's/^\(\s*\)targetSdk 37/\1targetSdk 34/' app/build.gradle
+          $G
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) out/MP-Manager-Arabic-arm64-target34.apk
       - uses: actions/upload-artifact@v4
         with:
           name: MP-Manager-Arabic-APK
-          path: app/build/outputs/apk/**/*.apk
+          path: out/*.apk
           if-no-files-found: error
