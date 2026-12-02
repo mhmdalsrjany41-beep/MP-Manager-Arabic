@@ -417,7 +417,21 @@ public class ApkManifestEditor {
             }
         });
 
-        quickEditDialog.findViewById(R.id.editall).setOnClickListener(v -> editAllManifestEntries(apkFile));
+        final AlertDialog[] quickHolder = new AlertDialog[1];
+        quickEditDialog.findViewById(R.id.editall).setOnClickListener(v -> {
+            if (quickHolder[0] != null) quickHolder[0].dismiss();
+            editAllManifestEntries(apkFile);
+        });
+        View togglesBtn = quickEditDialog.findViewById(R.id.quickToggles);
+        if (togglesBtn != null) togglesBtn.setOnClickListener(v -> {
+            if (quickHolder[0] != null) quickHolder[0].dismiss();
+            showManifestTogglesDialog(apkFile);
+        });
+        View permsBtn = quickEditDialog.findViewById(R.id.quickPermissions);
+        if (permsBtn != null) permsBtn.setOnClickListener(v -> {
+            if (quickHolder[0] != null) quickHolder[0].dismiss();
+            showPermissionsDialog(apkFile);
+        });
 
         wireCompressionDropdown(quickEditDialog);
 
@@ -544,16 +558,9 @@ public class ApkManifestEditor {
                                             } else if (!"3".equals(installLocationSelected[0])) entries.add(4, new XMLEntry("android:installLocation", "=\"", installLocationSelected[0], "\""));
                                         }
 
-                                        // Quick edit saves a NEW apk next to the original
-                                        // (name_edited.apk) and leaves the original untouched.
-                                        String baseName = apkFile.getName();
-                                        int dot = baseName.lastIndexOf('.');
-                                        String stem = dot > 0 ? baseName.substring(0, dot) : baseName;
-                                        File outApk = new File(apkFile.getParentFile(), stem + "_edited.apk");
-                                        java.nio.file.Files.copy(apkFile.toPath(), outApk.toPath(),
-                                                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-                                        writeManifestEntries(outApk, entries, resEntries);
-                                        if(sign[0]) wrapper[0].signApk(outApk);
+                                        backupApk(apkFile);
+                                        writeManifestEntries(apkFile, entries, resEntries);
+                                        if(sign[0]) wrapper[0].signApk(apkFile);
                                         pm.dismiss();
                                         context.handler.post(context::reloadCurrentFolder);
                                         return true;
@@ -573,6 +580,7 @@ public class ApkManifestEditor {
                 .setNegativeButton(android.R.string.cancel, null)
                 .setView(quickEditDialog)
                 .create();
+        quickHolder[0] = menuDialog;
         dialogUtil.styleAlertDialog(menuDialog);
     }
 

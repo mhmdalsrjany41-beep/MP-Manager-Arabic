@@ -612,7 +612,27 @@ public class ApkInfoDialogs {
 
     private void dispatchApkMoreAction(String actionId, File file, String fileName, String filePath, boolean pane1) {
         if (ApkMoreMenuOrder.QUICK_EDIT.equals(actionId)) {
-            manifestEditor.showEditManifestDialog(file);
+            // Quick edit works on a copy (name_edited.apk) so the original stays untouched.
+            // An existing copy is reused, so edits from several steps add up.
+            String base = file.getName();
+            int dotIdx = base.lastIndexOf('.');
+            File editedCopy = new File(file.getParentFile(),
+                    (dotIdx > 0 ? base.substring(0, dotIdx) : base) + "_edited.apk");
+            if (file.getName().endsWith("_edited.apk") || editedCopy.isFile()) {
+                manifestEditor.showEditManifestDialog(file.getName().endsWith("_edited.apk") ? file : editedCopy);
+            } else {
+                AppExecutors.io().execute(() -> {
+                    try {
+                        java.nio.file.Files.copy(file.toPath(), editedCopy.toPath());
+                        context.handler.post(() -> {
+                            context.reloadCurrentFolder();
+                            manifestEditor.showEditManifestDialog(editedCopy);
+                        });
+                    } catch (Exception e) {
+                        context.handler.post(() -> new ErrorUtil(context).showError(e));
+                    }
+                });
+            }
         } else if (ApkMoreMenuOrder.SIGN.equals(actionId)) {
             SignatureKeyDialog.show(context, file, false);
         } else if (ApkMoreMenuOrder.OPT.equals(actionId)) {
