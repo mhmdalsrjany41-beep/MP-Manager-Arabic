@@ -413,9 +413,9 @@ public class SettingsController {
         updateSwitch.setChecked(checkForUpdates);
         updateSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             setCheckForUpdates(isChecked);
-            checkUpdateNow.setVisibility(isChecked ? View.GONE : View.VISIBLE);
+            checkUpdateNow.setVisibility(View.VISIBLE);
         });
-        checkUpdateNow.setVisibility(checkForUpdates ? View.GONE : View.VISIBLE);
+        checkUpdateNow.setVisibility(View.VISIBLE);
         checkUpdateNow.setOnClickListener(v1 -> UpdateUtil.checkForUpdates(true, activity));
 
         View btnExport = settingsDialog.findViewById(R.id.btn_export_settings);

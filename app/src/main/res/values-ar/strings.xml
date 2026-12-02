@@ -1663,7 +1663,7 @@
     <string name="update">تحديث</string>
     <string name="no_update_found">لم يتم العثور على تحديث</string>
     <string name="new_ver">تم العثور على إصدار جديد %1$s</string>
-    <string name="check_update_now">التحقق من التحديث الآن</string>
+    <string name="check_update_now">التحقق من التحديثات</string>
     <string name="check_for_updates">التحقق من وجود تحديثات</string>
     <string name="failed_to_check_for_update">فشل التحقق من وجود تحديث</string>
     <string name="plugin_info">معلومات الإضافة</string>
