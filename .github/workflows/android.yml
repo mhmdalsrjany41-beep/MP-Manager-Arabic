@@ -19,8 +19,8 @@ jobs:
         env:
           SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
         run: |
-          mkdir -p ~/.android
-          echo "$SIGNING_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ci.keystore"
+          echo "CI_KEYSTORE=$RUNNER_TEMP/ci.keystore" >> "$GITHUB_ENV"
       - name: Build all variants
         run: |
           chmod +x gradlew
