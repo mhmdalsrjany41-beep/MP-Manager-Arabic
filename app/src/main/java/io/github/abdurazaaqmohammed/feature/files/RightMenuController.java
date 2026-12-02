@@ -127,15 +127,15 @@ public class RightMenuController {
                     }
                     break;
                 case RightMenuOrder.DUPLICATES:
-                FolderInsights.findDuplicates(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
-                return true;
-            case RightMenuOrder.LARGEST:
-                FolderInsights.largestFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
-                return true;
-            case RightMenuOrder.RECENT:
-                FolderInsights.recentFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
-                return true;
-            case RightMenuOrder.SHOW_SYSTEM_HIDDEN:
+                    addRightDrawerItem(container, R.drawable.baseline_compare_24, activity.getString(R.string.dup_menu), v -> executeAction(id));
+                    break;
+                case RightMenuOrder.LARGEST:
+                    addRightDrawerItem(container, R.drawable.folder_24px, activity.getString(R.string.largest_title), v -> executeAction(id));
+                    break;
+                case RightMenuOrder.RECENT:
+                    addRightDrawerItem(container, R.drawable.baseline_info_24, activity.getString(R.string.recent_title), v -> executeAction(id));
+                    break;
+                case RightMenuOrder.SHOW_SYSTEM_HIDDEN:
                     addRightDrawerCheckbox(container, R.drawable.visibility_off_24px,
                             activity.getString(R.string.menu_show_system_hidden),
                             prefs.getBoolean("show_system_hidden", false),
@@ -231,6 +231,15 @@ public class RightMenuController {
                 return true;
             case RightMenuOrder.COMPARE_FOLDERS:
                 activity.performFolderCompare();
+                return true;
+            case RightMenuOrder.DUPLICATES:
+                FolderInsights.findDuplicates(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.LARGEST:
+                FolderInsights.largestFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.RECENT:
+                FolderInsights.recentFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
                 return true;
             case RightMenuOrder.SHOW_SYSTEM_HIDDEN:
                 toggleHiddenPref(prefs, "show_system_hidden", R.string.menu_show_system_hidden);
