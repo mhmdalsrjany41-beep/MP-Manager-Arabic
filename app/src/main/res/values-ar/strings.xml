@@ -156,7 +156,7 @@
     <string name="press_back_again_to_exit">اضغط رجوع مرة أخرى للخروج</string>
     <string name="error">خطأ</string>
     <string name="error_x">خطأ: %1$s</string>
-    <string name="ip">الآي بي: %1$s</string>
+    <string name="ip">IP: %1$s</string>
     <string name="copied">تم النسخ</string>
     <string name="usedpt">%1$d%%</string>
     <string name="used">المستخدم: %1$s المتاح: %2$s</string>
@@ -245,8 +245,8 @@
     <string name="preview">معاينة</string>
     <string name="rename">إعادة تسمية</string>
     <string name="rename_1">إعادة تسمية %1$s</string>
-    <string name="checksums">الجامع الاختباري (Checksums)</string>
-    <string name="checksums_of">الجامع الاختباري لـ %1$s</string>
+    <string name="checksums">المجموع الاختباري (Checksums)</string>
+    <string name="checksums_of">المجموع الاختباري لـ %1$s</string>
     <string name="verify_checksum_title">التحقق من %1$s</string>
     <string name="verify_checksum_pass">صالح</string>
     <string name="verify_checksum_fail">غير متطابق</string>
@@ -261,13 +261,13 @@
     <string name="parent">الأب</string>
     <string name="type">النوع</string>
     <string name="size">الحجم</string>
-    <string name="modified">معدل</string>
+    <string name="modified">تاريخ التعديل</string>
     <string name="mtime_edit_title">تعديل تاريخ آخر تعديل</string>
     <string name="mtime_option_picker">أداة اختيار التاريخ والوقت</string>
     <string name="mtime_updated">تم تحديث تاريخ آخر تعديل</string>
     <string name="mtime_failed">فشل تحديث تاريخ آخر تعديل</string>
     <string name="items">%1$d عناصر</string>
-    <string name="verify_progress">جارٍ التحقق من المجاميع الاختبارية…</string>
+    <string name="verify_progress">جارٍ التحقق من المجموعات الاختبارية…</string>
     <string name="expected_hash">المتوقع: %1$s</string>
     <string name="actual_hash">الفعلي: %1$s</string>
     <string name="app_icon">أيقونة التطبيق</string>
@@ -622,7 +622,7 @@
     <string name="shuffle">عشوائي</string>
     <string name="speed">السرعة</string>
     <string name="mute">كتم</string>
-    <string name="queue">طابور</string>
+    <string name="queue">قائمة التشغيل</string>
     <string name="aspect_ratio">نسبة العرض إلى الارتفاع</string>
     <string name="unlock">إلغاء القفل</string>
     <string name="aspect_fit">احتواء</string>
@@ -858,7 +858,7 @@
     <string name="progress_working">جارٍ العمل…</string>
     <string name="ftp_running_at">خادم FTP يعمل على %1$s</string>
     <string name="ftp_stop">إيقاف</string>
-    <string name="ftp_copy_ip">نسخ الآي بي</string>
+    <string name="ftp_copy_ip">نسخ IP</string>
     <string name="music_unknown_artist">فنان غير معروف</string>
     <string name="music_previous">السابق</string>
     <string name="music_pause">إيقاف مؤقت</string>
@@ -1545,7 +1545,7 @@
     <string name="antisplit_merge_to_apk">AntiSplit/دمج إلى APK</string>
     <string name="arsc_editor_plus">محرر ARSC بلس</string>
     <string name="failed_to_renamex">فشلت إعادة تسمية %1$s</string>
-    <string name="checksums_for_multiple_zip_entries_not_supported">المجاميع الاختبارية لإدخالات zip المتعددة غير مدعومة</string>
+    <string name="checksums_for_multiple_zip_entries_not_supported">المجموعات الاختبارية لإدخالات zip المتعددة غير مدعومة</string>
     <string name="no_images_selected">لم يتم تحديد صور</string>
     <string name="no_jpeg_files_selected">لم يتم تحديد ملفات JPEG</string>
     <string name="command_helper_not_supported_for_zip_entries">مساعد الأوامر غير مدعوم لإدخالات zip</string>
