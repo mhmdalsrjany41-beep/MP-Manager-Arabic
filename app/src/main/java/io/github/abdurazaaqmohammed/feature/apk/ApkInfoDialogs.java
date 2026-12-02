@@ -1272,7 +1272,7 @@ public class ApkInfoDialogs {
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
         builder.setTitle(R.string.decompile_options)
                 .setView(dialogView)
-                .setPositiveButton(R.string.decompile, (d, which) -> {
+                .setPositiveButton(R.string.decompile_ok, (d, which) -> {
                     ProgressManager pm = new ProgressManager(context, true).show();
                     APKLogger logger = pm.getLogger();
 
@@ -1315,6 +1315,8 @@ public class ApkInfoDialogs {
                             context.handler.post(() -> {
                                 Extensions.showMessage(context, context.getString(R.string.decompiled_to, outputFile.getName()));
                                 context.reloadCurrentFolder();
+                                // Open the project so the compile button is right there.
+                                try { context.loadFolderInPane(outputFile, pane1); } catch (Exception ignored) { }
                             });
                         } catch (Exception e) {
                             pm.dismiss();
@@ -1413,6 +1415,11 @@ public class ApkInfoDialogs {
         MaterialButton moreBtn = display.findViewById(R.id.apkDialogMore);
         MaterialButton installBtn = display.findViewById(R.id.apkDialogInstall);
         MaterialButton viewBtn = display.findViewById(R.id.apkDialogView);
+        MaterialButton decompileBtn = display.findViewById(R.id.apkDialogDecompile);
+        if (decompileBtn != null) decompileBtn.setOnClickListener(v -> {
+            ad.dismiss();
+            showDecompileOptionsDialog(file, fileName);
+        });
         moreBtn.setOnClickListener(v -> {
             ad.dismiss();
             showApkMoreDialog(file, fileName, filePath, pane1);

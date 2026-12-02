@@ -2837,4 +2837,5 @@
     <string name="single_pane_copy_to">سيتم النسخ إلى مجلد اللوحة الأخرى المخفية في عرض اللوحة الواحدة:\n%1$s</string>
     <string name="single_pane_move_to">سيتم النقل إلى مجلد اللوحة الأخرى المخفية في عرض اللوحة الواحدة:\n%1$s</string>
     <string name="single_pane_continue">متابعة</string>
+    <string name="decompile_ok">حسناً</string>
 </resources>

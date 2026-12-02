@@ -2393,6 +2393,7 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                                         logger.close();
                                         if(sign[0]) wrapper[0].signApk(bo.outputFile);
                                         pm.dismiss();
+                                        handler.post(this::reloadCurrentFolder);
                                     } catch (Exception e) {
                                         pm.dismiss();
                                         new ErrorUtil(MainActivity.this).showError(e);
