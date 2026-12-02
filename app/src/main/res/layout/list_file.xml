@@ -50,14 +50,14 @@
             android:layout_height="wrap_content"
             android:textColor="?attr/colorOnSurface"
             android:textSize="14sp"
-            android:textStyle="bold"
+            android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/fileDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="11sp"
+            android:textSize="11sp"/>
     </LinearLayout>
 
 </LinearLayout>
