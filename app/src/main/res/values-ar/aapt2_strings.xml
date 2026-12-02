@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="aapt2_optimize">تحسين الموارد (AAPT2)</string>
+<string name="aapt2_densities">كثافات الشاشة</string>
+<string name="aapt2_densities_help">حدد الكثافات الموجودة في هذا APK. تركه فارغاً يُبقي كل الكثافات.</string>
+<string name="aapt2_configurations">اللغات</string>
+<string name="aapt2_configurations_help">حدد اللغات الموجودة في هذا APK. تركه فارغاً يُبقي كل اللغات.</string>
+<string name="aapt2_abis">معماريات المكتبات الأصلية</string>
+<string name="aapt2_abis_help">حدد معماريات ABI الموجودة في هذا APK. تركه فارغاً يُبقي الكل.</string>
+<string name="aapt2_min_sdk">أدنى إصدار SDK</string>
+<string name="aapt2_target_sdk">إصدار SDK المستهدف</string>
+<string name="aapt2_sdk_help">اتركه فارغاً للإبقاء على قيمة APK الأصلية.</string>
+<string name="aapt2_opt_warning">سيتم إنشاء APK جديد. حذف الموارد أو المكتبات أو تغيير مستويات SDK قد يكسر التوافق. التوقيع الأصلي يصبح غير صالح؛ وقّع الناتج بمفتاح متوافق قبل التثبيت. تتم محاذاة المكتبات الأصلية المخزّنة إلى 4 كيلوبايت، وقد لا تعمل على الأجهزة التي تتطلب محاذاة 16 كيلوبايت.</string>
+<string name="aapt2_opt_done">تم إنشاء APK المحسّن: %1$s</string>
+<string name="aapt2_scanning">جارٍ قراءة موارد APK…</string>
+<string name="aapt2_profile">الملف الشخصي</string>
+<string name="aapt2_profile_this_device">هذا الجهاز</string>
+<string name="aapt2_none_in_apk">لا شيء في هذا APK</string>
+<string name="aapt2_select_all">تحديد الكل</string>
+<string name="aapt2_clear_all">مسح الكل</string>
+<string name="aapt2_profile_add">إضافة ملف شخصي</string>
+<string name="aapt2_profile_delete">حذف الملف الشخصي</string>
+<string name="aapt2_profile_edit">تعديل الملف الشخصي</string>
+<string name="aapt2_profile_last_used">آخر استخدام</string>
+<string name="aapt2_profile_manage">إدارة الملفات الشخصية</string>
+<string name="aapt2_profile_mismatch">القيم المحددة التالية غير موجودة في APK:\n%1$s\n\nلن يكون لها أي تأثير. هل تريد المتابعة؟</string>
+<string name="aapt2_profile_mismatch_title">الملف الشخصي لا يطابق هذا APK</string>
+<string name="aapt2_profile_name">اسم الملف الشخصي</string>
+<string name="aapt2_profile_warning">غير موجود في هذا APK (تم تجاهله): %1$s</string>
+<string name="aapt2_profile_delete_confirm">حذف الملف الشخصي \"%1$s\"؟</string>
+<string name="aapt2_profile_saved">تم حفظ الملف الشخصي</string>
+<string name="aapt2_install_title">أداة AAPT2 مطلوبة</string>
+<string name="aapt2_install_message">AAPT2 غير مضمّنة للحفاظ على صغر حجم التطبيق. هل تريد تنزيل أداة %1$s مرة واحدة؟ يتم التحقق منها ثم تعمل داخل التطبيق دون روت أو تثبيت إضافي.</string>
+<string name="aapt2_installing">جارٍ تنزيل AAPT2</string>
+<string name="aapt2_install_done">تم تثبيت AAPT2</string>
+<string name="aapt2_install_failed">تعذّر تثبيت AAPT2: %1$s</string>
+</resources>
