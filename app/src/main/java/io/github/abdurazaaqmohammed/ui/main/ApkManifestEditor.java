@@ -437,7 +437,7 @@ public class ApkManifestEditor {
 
         AlertDialog menuDialog = dialogUtil.getDialogBuilder()
                 .setTitle((rss.getString(R.string.me_fast_attrs)))
-                .setPositiveButton(rss.getString(R.string.done), (dialog, which) -> {
+                .setPositiveButton(rss.getString(R.string.save), (dialog, which) -> {
                     CharSequence pkgNameInputText = pkgNameInput != null ? pkgNameInput.getText() : null;
                     String pkgNameSelected = TextUtils.isEmpty(pkgNameInputText) ? "" : pkgNameInputText.toString().trim();
                     boolean pkgNameChanged = !pkgNameSelected.isEmpty() && (!finalPkgName.equals(pkgNameSelected));
@@ -544,10 +544,18 @@ public class ApkManifestEditor {
                                             } else if (!"3".equals(installLocationSelected[0])) entries.add(4, new XMLEntry("android:installLocation", "=\"", installLocationSelected[0], "\""));
                                         }
 
-                                        backupApk(apkFile);
-                                        writeManifestEntries(apkFile, entries, resEntries);
-                                        if(sign[0]) wrapper[0].signApk(apkFile);
+                                        // Quick edit saves a NEW apk next to the original
+                                        // (name_edited.apk) and leaves the original untouched.
+                                        String baseName = apkFile.getName();
+                                        int dot = baseName.lastIndexOf('.');
+                                        String stem = dot > 0 ? baseName.substring(0, dot) : baseName;
+                                        File outApk = new File(apkFile.getParentFile(), stem + "_edited.apk");
+                                        java.nio.file.Files.copy(apkFile.toPath(), outApk.toPath(),
+                                                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                                        writeManifestEntries(outApk, entries, resEntries);
+                                        if(sign[0]) wrapper[0].signApk(outApk);
                                         pm.dismiss();
+                                        context.handler.post(context::reloadCurrentFolder);
                                         return true;
                                     } catch (Exception e) {
                                         pm.dismiss();
