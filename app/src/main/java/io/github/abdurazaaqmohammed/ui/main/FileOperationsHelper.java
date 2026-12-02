@@ -396,7 +396,36 @@ public class FileOperationsHelper {
         return poller;
     }
 
+    /**
+     * In single-pane mode the other pane is hidden, so name the destination
+     * folder before copying or moving into it instead of doing it silently.
+     */
+    private void confirmHiddenDestination(boolean move, Runnable proceed) {
+        boolean dual = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getBoolean("dual_pane", false);
+        File dest = adapter.pane1 ? context.pane2Folder : context.pane1Folder;
+        if (dual || dest == null) {
+            proceed.run();
+            return;
+        }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+                .setMessage(context.getString(move ? R.string.single_pane_move_to : R.string.single_pane_copy_to,
+                        dest.getAbsolutePath()))
+                .setPositiveButton(R.string.single_pane_continue, (d, w) -> proceed.run())
+                .setNeutralButton(R.string.dual_pane, (d, w) -> {
+                    androidx.preference.PreferenceManager.getDefaultSharedPreferences(context).edit()
+                            .putBoolean("dual_pane", true).apply();
+                    context.applyPaneMode();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     public void copyItemsAsync(List<Object> items) {
+        confirmHiddenDestination(false, () -> copyItemsAsyncNow(items));
+    }
+
+    private void copyItemsAsyncNow(List<Object> items) {
         runWithProgress(context.rss.getString(R.string.copying, summarizeItems(items)), items, R.string.op_copying, () -> copyMultiple(items));
     }
 
@@ -418,6 +447,10 @@ public class FileOperationsHelper {
     }
 
     public void moveAsync(Object item) {
+        confirmHiddenDestination(true, () -> moveAsyncNow(item));
+    }
+
+    private void moveAsyncNow(Object item) {
         List<Object> items = (adapter.isMultiSelectMode() && !adapter.getSelectedFiles().isEmpty())
                 ? adapter.getSelectedFiles() : Collections.singletonList(item);
         runWithProgress(context.rss.getString(R.string.moving_f, summarizeItems(items)), items, R.string.op_moving, () -> move(item));

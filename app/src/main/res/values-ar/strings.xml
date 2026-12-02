@@ -2834,4 +2834,7 @@
     <string name="recent_title">الملفات الأخيرة</string>
     <string name="recent_scanning">جاري البحث عن الملفات الأخيرة</string>
     <string name="dual_pane">عرض لوحتين</string>
+    <string name="single_pane_copy_to">سيتم النسخ إلى مجلد اللوحة الأخرى المخفية في عرض اللوحة الواحدة:\n%1$s</string>
+    <string name="single_pane_move_to">سيتم النقل إلى مجلد اللوحة الأخرى المخفية في عرض اللوحة الواحدة:\n%1$s</string>
+    <string name="single_pane_continue">متابعة</string>
 </resources>

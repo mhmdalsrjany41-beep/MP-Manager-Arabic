@@ -3455,6 +3455,10 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     }
 
     public void performFolderCompare() {
+        if (!PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false)) {
+            PreferenceManager.getDefaultSharedPreferences(this).edit().putBoolean("dual_pane", true).apply();
+            applyPaneMode();
+        }
         File baseDir = pane1Folder;
         File targetDir = pane2Folder;
         if (baseDir == null || targetDir == null) {

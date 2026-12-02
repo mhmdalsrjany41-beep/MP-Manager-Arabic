@@ -2891,4 +2891,7 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="recent_title">Recent files</string>
     <string name="recent_scanning">Scanning for recent files…</string>
     <string name="dual_pane">Dual pane view</string>
+    <string name="single_pane_copy_to">Copy to the other pane folder, which is hidden in single pane view:\n%1$s</string>
+    <string name="single_pane_move_to">Move to the other pane folder, which is hidden in single pane view:\n%1$s</string>
+    <string name="single_pane_continue">Continue</string>
 </resources>
