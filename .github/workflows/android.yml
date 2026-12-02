@@ -15,6 +15,12 @@ jobs:
       - name: Patch incompatible Material attribute
         run: |
           grep -rl "android.R.attr.colorPrimaryContainer" --include=*.java . | xargs -r sed -i 's/android\.R\.attr\.colorPrimaryContainer/com.google.android.material.R.attr.colorPrimary/g'
+      - name: Install fixed signing key
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          mkdir -p ~/.android
+          echo "$SIGNING_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
       - name: Build all variants
         run: |
           chmod +x gradlew

@@ -42,14 +42,45 @@ public class UpdateUtil {
 
     public static final String PREF_LAST_VER_CHECKED = "lastVerChecked";
     public static final String PREF_DOWNLOAD_ID = "downloadId";
+    public static final String PREF_PENDING_VERSION = "pendingUpdateVersion";
+
+    /** True when dotted version a is greater than b (numeric per component). */
+    static boolean isNewer(String a, String b) {
+        if (TextUtils.isEmpty(b)) return true;
+        String[] x = a.split("\\."), y = b.replaceAll("[^0-9.].*$", "").split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            int xi = 0, yi = 0;
+            try { xi = i < x.length ? Integer.parseInt(x[i]) : 0; } catch (Exception ignored) { }
+            try { yi = i < y.length ? Integer.parseInt(y[i]) : 0; } catch (Exception ignored) { }
+            if (xi != yi) return xi > yi;
+        }
+        return false;
+    }
+
+    /** Shows "updated successfully" once, on the first launch after an update the user started here. */
+    public static void notifyIfJustUpdated(AppCompatActivity context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String pending = prefs.getString(PREF_PENDING_VERSION, null);
+        if (TextUtils.isEmpty(pending)) return;
+        String cur;
+        try {
+            cur = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return;
+        }
+        if (!isNewer(pending, cur)) {
+            prefs.edit().remove(PREF_PENDING_VERSION).apply();
+            Extensions.showMessage(context, R.string.updated_successfully);
+        }
+    }
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 
     /** Tag that names an app version: "1.0.9" or "v1.0.9". */
     private static final Pattern VERSION_TAG =
-            Pattern.compile("^v?(\\d+(?:\\.\\d+)*)$");
+            Pattern.compile("^v?(\\d+(?:\\.\\d+)*)(?:-ar)?$");
 
     /** The app's own APK asset, e.g. MP-Manager.1.0.9.apk. */
-    private static final String APP_APK_PREFIX = "mp-manager.";
+    private static final String APP_APK_PREFIX = "mp-manager-arabic";
 
     /** An MP-Manager release: newest first, tag, APK asset and changelog. */
     private static final class AppRelease {
@@ -77,22 +108,7 @@ public class UpdateUtil {
                     if (toast) Extensions.showMessage(context, R.string.no_update_found);
                     return;
                 }
-                char[] curr = TextUtils.isEmpty(currentVer) ? new char[] { '1', '0', '9' }
-                        : currentVer.replace(".", "").toCharArray();
-                char[] latest = release.version.replace(".", "").toCharArray();
-                boolean newVer = false;
-                int maxLength = Math.max(curr.length, latest.length);
-                for (int i = 0; i < maxLength; i++) {
-                    char currChar = i < curr.length ? curr[i] : '0';
-                    char latestChar = i < latest.length ? latest[i] : '0';
-
-                    if (latestChar > currChar) {
-                        newVer = true;
-                        break;
-                    } else if (latestChar < currChar) {
-                        break;
-                    }
-                }
+                boolean newVer = isNewer(release.version, currentVer);
                 if (!newVer) {
                     if (toast) Extensions.showMessage(context, R.string.no_update_found);
                     return;
@@ -114,7 +130,8 @@ public class UpdateUtil {
                 MAIN_HANDLER.post(() -> {
                     AlertDialog alertDialog = new MaterialAlertDialogBuilder(context)
                             .setTitle(rss.getString(R.string.new_ver, release.version)).setView(tv)
-                            .setPositiveButton(rss.getString(R.string.download), (dialog, which) -> {
+                            .setPositiveButton(rss.getString(R.string.update), (dialog, which) -> {
+                                prefs.edit().putString(PREF_PENDING_VERSION, release.version).apply();
                                 DownloadManager.Request request = new DownloadManager.Request(
                                         Uri.parse(link))
                                         .setTitle(filename).setDescription(filename)
@@ -127,9 +144,9 @@ public class UpdateUtil {
                                 long downloadId = ((DownloadManager) context.getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
                                                 prefs.edit().putLong(PREF_DOWNLOAD_ID, downloadId).apply();
                                             })
-                                    .setNegativeButton("Go to GitHub Release", (dialog, which) -> context
+                                    .setNegativeButton(rss.getString(R.string.update_open_release), (dialog, which) -> context
                                             .startActivity(new Intent(Intent.ACTION_VIEW).setData(Uri.parse(
-                                                    "https://github.com/AbdurazaaqMohammed/MP-Manager/releases/tag/" + release.version))))
+                                                    "https://github.com/mhmdalsrjany41-beep/MP-Manager-Arabic/releases/tag/" + release.version))))
                                     .setNeutralButton(rss.getString(android.R.string.cancel), null).create();
                     alertDialog.setOnDismissListener(dialog -> prefs.edit()
                             .putString(PREF_LAST_VER_CHECKED, release.version).apply());
@@ -161,19 +178,26 @@ public class UpdateUtil {
             if (!tagMatcher.find()) continue;
             JSONArray assets = release.optJSONArray("assets");
             if (assets == null) continue;
+            AppRelease best = null;
             for (int j = 0; j < assets.length(); j++) {
                 JSONObject asset = assets.optJSONObject(j);
                 if (asset == null) continue;
                 String name = asset.optString("name", "");
                 String url = asset.optString("browser_download_url", "");
-                if (!name.toLowerCase().startsWith(APP_APK_PREFIX) || url.isEmpty()) continue;
+                String lower = name.toLowerCase();
+                if (!lower.startsWith(APP_APK_PREFIX) || !lower.endsWith(".apk") || url.isEmpty()) continue;
+                boolean universal = lower.contains("universal");
+                if (best != null && !universal) continue;
                 AppRelease out = new AppRelease();
                 out.version = tagMatcher.group(1);
                 out.apkName = name;
                 out.apkUrl = url;
                 out.changelog = release.optString("body", "");
-                return out;
+                best = out;
+                if (universal) break;
             }
+            if (best != null) return best;
+        }
         }
         return null;
     }
@@ -191,7 +215,7 @@ public class UpdateUtil {
 
     @NonNull
     private static HttpURLConnection getHttpURLConnection() throws IOException {
-        HttpURLConnection conn = (HttpURLConnection) new URL("https://api.github.com/repos/AbdurazaaqMohammed/MP-Manager/releases").openConnection();
+        HttpURLConnection conn = (HttpURLConnection) new URL("https://api.github.com/repos/mhmdalsrjany41-beep/MP-Manager-Arabic/releases").openConnection();
         conn.setRequestMethod("GET");
         conn.setRequestProperty("User-Agent",
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 Edg/128.0.0.0");

@@ -21,3 +21,7 @@ Changes:
 - Progress texts no longer start with جارٍ; confirmation questions use "هل تريد ..." instead of "هل أنت متأكد أنك تريد ...".
 - Fixed plural forms written as "ملف(ملفات)" and counts such as "%d عناصر".
 - Compile button on decompiled project folders is now a labeled button: "تجميع المشروع".
+
+## v1.3-ar
+- In-app update: the app checks this repo's releases on launch, shows an "تحديث" button, downloads the universal APK and prompts to install, then shows "تم التحديث بنجاح" on the next launch.
+- All builds are now signed with one fixed key (kept as a GitHub Actions secret, not in the repo), so updates install over each other. versionName 1.3, versionCode 20.

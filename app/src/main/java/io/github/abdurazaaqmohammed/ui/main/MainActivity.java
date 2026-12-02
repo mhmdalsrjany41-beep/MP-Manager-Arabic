@@ -1668,6 +1668,7 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                     }
                 });
             });
+            try { UpdateUtil.notifyIfJustUpdated(MainActivity.this); } catch (Exception ignored) { }
             if ((checkForUpdates = settings.getBoolean("checkForUpdates", true))) {
                 runWhenIdle(() -> {
                     try {
