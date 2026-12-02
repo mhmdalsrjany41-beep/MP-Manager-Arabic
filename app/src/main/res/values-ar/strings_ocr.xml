@@ -22,7 +22,7 @@
     <string name="ocr_model_missing">نزّل كاشف النصوص ونموذج اللغة المختارة للتعرف دون اتصال. تُنزَّل نماذج اللغات بشكل منفصل.</string>
     <string name="ocr_download_model">تنزيل نموذج اللغة</string>
     <string name="ocr_download_confirm">هل تريد تنزيل كاشف النصوص (عند الحاجة) ونموذج التعرف %1$s من ModelScope؟ يتم التحقق من SHA-256 لكل ملف قبل استخدامه. يتراوح حجم النموذج عادةً بين 8 و20 ميغابايت لكل لغة.</string>
-    <string name="ocr_download_progress">جارٍ تنزيل النموذج · %1$s</string>
+    <string name="ocr_download_progress">تنزيل النموذج · %1$s…</string>
     <string name="ocr_download_error">فشل التنزيل: %1$s</string>
     <string name="ocr_remove_model">إزالة النموذج المختار</string>
     <string name="ocr_remove_model_confirm">هل تريد إزالة نموذج هذه اللغة؟ يمكنك تنزيله مجدداً. سيبقى كاشف النصوص المشترك للغات الأخرى.</string>
@@ -44,7 +44,7 @@
     <string name="ocr_select_region">حدد النص بالسحب أو اقرأ الصورة كاملة</string>
     <string name="ocr_recognize">قراءة النص</string>
     <string name="ocr_full_image">الصورة كاملة</string>
-    <string name="ocr_recognizing">جارٍ قراءة النص على جهازك…</string>
+    <string name="ocr_recognizing">قراءة النص على جهازك…</string>
     <string name="ocr_no_text">لم يُعثر على نص. جرّب منطقة أصغر أو لغة أخرى أو صورة أوضح. لا يمكن قراءة الشاشات المحمية.</string>
     <string name="ocr_result_summary">%1$d منطقة نص · %2$d مللي ثانية</string>
     <string name="ocr_selection_help">اضغط الكلمات لتحديدها واضغط مطولاً لتحديد سطر. كبّر بإصبعين واسحب للتحريك بعد التكبير. يمكنك أيضاً تحرير النص أدناه.</string>

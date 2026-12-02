@@ -21,10 +21,10 @@
     <string name="wp_import_html_file_desc">اختر ملف .html أو .htm مع اكتشاف الموارد المرتبطة به</string>
     <string name="wp_import_folder">إضافة مجلد (SAF / محلي)</string>
     <string name="wp_import_folder_desc">اختيار مجلد مشروع كامل مع كافة الأصول والخطوط والصور</string>
-    <string name="wp_import_archive">إضافة أرشيف مضغوط (ZIP)</string>
+    <string name="wp_import_archive">إضافة أرشيف مضغوط</string>
     <string name="wp_import_archive_desc">فحص محتويات ZIP واكتشاف المشاريع ومعاينتها بأمان</string>
 
-    <string name="wp_import_folder_saf">منتقي مجلدات النظام (SAF)</string>
+    <string name="wp_import_folder_saf">منتقي مجلدات النظام</string>
     <string name="wp_import_folder_local">متصفح مجلدات MP Manager</string>
 
     <string name="wp_recent_previews">المعاينات الأخيرة</string>
@@ -69,8 +69,8 @@
     <string name="wp_rescan_done">تمت إعادة فحص المشروع: %1$s</string>
     <string name="wp_detection_refreshed">تم تحديث حالة الاكتشاف: %1$s</string>
     <string name="wp_unsupported_project_error">لم يتم العثور على ملف دخول HTML صالح في العنصر المحدد.</string>
-    <string name="wp_archive_inspecting">جارٍ فحص الأرشيف…</string>
-    <string name="wp_archive_extracting">جارٍ تجهيز مساحة عمل المشروع…</string>
+    <string name="wp_archive_inspecting">فحص الأرشيف…</string>
+    <string name="wp_archive_extracting">تجهيز مساحة عمل المشروع…</string>
     <string name="wp_archive_multi_project_title">اختر مشروع الويب داخل الأرشيف</string>
     <string name="wp_select_entry_title">اختر ملف الدخول HTML</string>
     <string name="wp_zip_slip_blocked">تم حظر مسار غير آمن داخل الأرشيف (حماية ZIP Slip).</string>
@@ -157,7 +157,7 @@
     <string name="wp_open_incomplete_warning">مشروع غير مكتمل: %1$d اعتماديات مفقودة (%2$s)</string>
 
     <!-- شاشة إجراءات الملف (SharedEntryActivity) -->
-    <string name="shared_entry_web_preview">معاينة الكود (Web Preview)</string>
+    <string name="shared_entry_web_preview">معاينة الكود</string>
     <string name="shared_entry_web_preview_permission_error">تعذرت قراءة هذا المجلد أو الملف بسبب صلاحيات التخزين.</string>
 
     <!-- مساحة البرمجة الحية للهواتف (Live Reload) -->

@@ -8,7 +8,7 @@
 <string name="network_discovery_help">البحث تلقائياً عن الخوادم المحلية باستخدام إعلانات الخدمات واكتشاف Windows وفحص محدود لـ SMB2/3. لا تُجرَّب أي محاولات تسجيل دخول أو كلمات مرور. حدد خادماً ثم أدخل مشاركته أو مجموعته وبيانات الاعتماد الخاصة به.</string>
 <string name="network_discovery_unavailable">اكتشاف الخدمات غير متاح. لا يزال بإمكانك فحص SMB أو إدخال الخادم يدوياً.</string>
 <string name="network_discovery_no_lan">لا توجد شبكة فرعية IPv4 مدعومة عبر Wi-Fi أو Ethernet. قد تظهر الخدمات المُعلن عنها؛ وإلا فأدخل الخادم يدوياً.</string>
-<string name="network_discovery_scanning">جارٍ فحص العناوين القريبة بحثاً عن SMB2/3 (حتى 20 ثانية)…</string>
+<string name="network_discovery_scanning">فحص العناوين القريبة بحثاً عن SMB2/3 (حتى 20 ثانية)…</string>
 <string name="network_discovery_finished">انتهى فحص SMB. حدد نتيجة أو أدخل خادماً يدوياً. تظهر خوادم WebDAV فقط إذا أعلنت عن خدمتها.</string>
 <string name="webdav_client">WebDAV</string>
 <string name="network_connection_name">اسم الاتصال (اختياري)</string>
@@ -23,7 +23,7 @@
 <string name="network_smb_help">اتصل بمشاركة SMB2/3، مثلاً smb://192.168.1.10/Documents. يمكن إضافة منفذ مخصص بعد المضيف. لا يتوفر دعم SMB1.</string>
 <string name="network_transfer_safety">لا يتم استبدال الملفات الموجودة. تُحذف ملفات المصدر في عملية النقل فقط بعد اكتمال النقل بنجاح. قد يترك الإلغاء أو الفشل ملفات جزئية في الوجهة.</string>
 <string name="network_recursive_delete">حذف مجلد يؤدي أيضاً إلى حذف كل ما بداخله على الخادم.</string>
-<string name="network_downloading">جارٍ تنزيل نسخة محلية</string>
+<string name="network_downloading">تنزيل نسخة محلية…</string>
 <string name="network_browse_hint">استخدم قائمة المجلدات للتنقل في هذا الاتصال. الاتصالات المحفوظة متاحة من عنصرها في الشريط الجانبي.</string>
 <string name="network_permission_denied">يلزم إذن الأجهزة القريبة للوصول إلى الخوادم المحلية على أندرويد 17 فأحدث. اسمح به في إعدادات التطبيق ثم أعد الاتصال.</string>
 <string name="network_extract_first">استخرج إدخالات الأرشيف إلى مجلد محلي قبل نسخها أو نقلها إلى اتصال شبكة.</string>
@@ -55,8 +55,8 @@
 <string name="sftp_server">خادم SFTP</string>
 <string name="sftp_server_subtitle">شارك مجلداً بأمان عبر SSH/SFTP</string>
 <string name="sftp_server_status_stopped">خادم SFTP متوقف</string>
-<string name="sftp_server_status_starting">جارٍ تشغيل خادم SFTP…</string>
-<string name="sftp_server_status_stopping">جارٍ إيقاف خادم SFTP…</string>
+<string name="sftp_server_status_starting">تشغيل خادم SFTP…</string>
+<string name="sftp_server_status_stopping">إيقاف خادم SFTP…</string>
 <string name="sftp_server_status_running">خادم SFTP يعمل</string>
 <string name="sftp_server_status_error">تعذّر تشغيل خادم SFTP: %1$s</string>
 <string name="sftp_server_address">عنوان SFTP (اضغط للنسخ)</string>

@@ -12,4 +12,12 @@ Changes:
 - Removed the accessibility description text attached to file rows.
 
 ## v1.2-ar
-- Reviewed the first ~1000 Arabic strings (main menus, file manager, dialogs, media player) and fixed the awkward ones (checksums, IP, modified, queue, copy IP).
+- 
+
+## v1.2-ar (manual rewrite pass)
+- Read all strings in values-ar (strings.xml, aapt2, network, theme editor, web preview, OCR, tools, plugin, partition, file manager updates).
+- Removed English words in parentheses after Arabic terms (e.g. الفئة (Class) became الفئة). English stays only for names such as APK, DEX, Smali, SFTP.
+- One Arabic term per concept: فئة (class), دالة (method), تجميع (compile), تفكيك (decompile), ملف التعريف (profile), المظهر (theme), المجلدات (folders), ذاكرة التخزين المؤقت (cache).
+- Progress texts no longer start with جارٍ; confirmation questions use "هل تريد ..." instead of "هل أنت متأكد أنك تريد ...".
+- Fixed plural forms written as "ملف(ملفات)" and counts such as "%d عناصر".
+- Compile button on decompiled project folders is now a labeled button: "تجميع المشروع".
