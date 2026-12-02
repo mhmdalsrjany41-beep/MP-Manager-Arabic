@@ -12,7 +12,7 @@
     <string name="close">إغلاق</string>
     <string name="warning">تحذير</string>
     <string name="copy_log">نسخ السجل</string>
-    <string name="app_icon_list_label">أيقونة التطبيق</string>
+    <string name="app_icon_list_label"></string>
     <string name="merge_splits">دمج/إلغاء تقسيم التطبيقات المقسمة افتراضيًا</string>
     <string name="show_last_updated">إظهار تاريخ آخر تحديث</string>
     <string name="signature">التوقيع</string>
@@ -699,7 +699,7 @@
     <string name="pick_file">اختيار ملف</string>
     <string name="advanced_options">خيارات متقدمة</string>
     <string name="menu_items">عناصر القائمة</string>
-    <string name="option_icon_cd">أيقونة الخيار</string>
+    <string name="option_icon_cd"></string>
     <string name="storage">التخزين</string>
     <string name="tools_section">أدوات</string>
     <string name="show_bookmarks_sidebar">إظهار الإشارات المرجعية في الشريط الجانبي</string>
@@ -723,7 +723,7 @@
     <string name="city_loc">المدينة أو المنطقة</string>
     <string name="state_prov">الولاية أو المقاطعة</string>
     <string name="country_cod">رمز البلد</string>
-    <string name="file_icon">أيقونة الملف</string>
+    <string name="file_icon"></string>
     <string name="file_info_cd">التاريخ، ووقت آخر تعديل، وحجم الملف</string>
     <string name="reload">إعادة تحميل</string>
     <string name="apply_changes">تطبيق التغييرات</string>
@@ -1028,7 +1028,7 @@
     <string name="locate_resolving">فحص الملف…</string>
     <string name="shared_entry_title">MP Manager</string>
     <string name="shared_entry_subtitle">اختر ما تود فعله بهذا الملف</string>
-    <string name="shared_entry_file_icon">أيقونة الملف</string>
+    <string name="shared_entry_file_icon"></string>
     <string name="shared_entry_unknown">ملف مشترك</string>
     <string name="shared_entry_location">موقع الملف</string>
     <string name="shared_entry_actions">الإجراءات</string>

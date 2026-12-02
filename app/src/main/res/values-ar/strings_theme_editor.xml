@@ -61,7 +61,7 @@
 <string name="theme_editor_icon_variant_light">فاتح</string>
 <string name="theme_editor_icon_variant_dark">داكن</string>
 <string name="theme_editor_icon_variants_hint">الأيقونة الأساسية تُطبَّق في كل مكان. تُستخدم النسخ الاختيارية الفاتح والداكن بدلاً منها عند تفعيل الوضع المناسب؛ ومسح النسخة يعيد استخدام الأيقونة الأساسية.</string>
-<string name="theme_editor_icon_row_description">أيقونة %1$s، %2$s. استخدم الأزرار للاختيار أو المسح.</string>
+<string name="theme_editor_icon_row_description">%1$s، %2$s. استخدم الأزرار للاختيار أو المسح.</string>
 <string name="theme_editor_done">تم</string>
 <string name="theme_editor_icon_pick">اختيار أيقونة</string>
 <string name="theme_editor_clear">مسح</string>

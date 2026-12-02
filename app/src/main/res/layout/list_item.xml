@@ -29,7 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@android:color/transparent"
-                android:contentDescription="@string/app_icon_list_label" />
+                android:contentDescription="@null" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/badge_view"

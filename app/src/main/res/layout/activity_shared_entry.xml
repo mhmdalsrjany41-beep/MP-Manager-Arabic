@@ -43,7 +43,7 @@
                         android:id="@+id/sharedEntryIcon"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:contentDescription="@string/shared_entry_file_icon"
+                        android:contentDescription="@null"
                         android:src="@drawable/baseline_insert_drive_file_24" />
 
                     <LinearLayout

@@ -20,7 +20,7 @@
             android:id="@+id/fileIcon"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:contentDescription="@string/file_icon"
+            android:contentDescription="@null"
             android:layout_gravity="center_vertical"/>
 
         <ImageView
