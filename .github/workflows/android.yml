@@ -10,7 +10,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Accept SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
       - name: Patch incompatible Material attribute
         run: |
           grep -rl "android.R.attr.colorPrimaryContainer" --include=*.java . | xargs -r sed -i 's/android\.R\.attr\.colorPrimaryContainer/com.google.android.material.R.attr.colorPrimary/g'
