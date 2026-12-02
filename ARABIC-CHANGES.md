@@ -28,3 +28,9 @@ Changes:
 
 ## v1.4-ar
 - Removed the accessibility labels that put the word "أيقونة" before item names (sidebar/list items, dropdown options, file pickers, theme editor icon rows).
+
+## v1.5
+- زر "تجميع المشروع" صار في الشريط العلوي بعد زر "المزيد" مباشرة.
+- "المجلد الأب" صارت "المجلد الرئيسي"، و"ملف أو مجلد جديد" صارت "إنشاء" (نفس حوار الإنشاء).
+- مراجعة يدوية إضافية لملف معاينة الويب والنصوص الطويلة.
+- اللغة: الإعدادات > اللغة (العربية / English وغيرها)؛ مجلد values الإنجليزي الأصلي لم يُمس.

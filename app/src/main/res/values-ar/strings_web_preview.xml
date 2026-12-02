@@ -19,7 +19,7 @@
     <string name="wp_choose_import_method">اختر طريقة الاستيراد</string>
     <string name="wp_import_html_file">إضافة ملف HTML</string>
     <string name="wp_import_html_file_desc">اختر ملف .html أو .htm مع اكتشاف الموارد المرتبطة به</string>
-    <string name="wp_import_folder">إضافة مجلد (SAF / محلي)</string>
+    <string name="wp_import_folder">إضافة مجلد</string>
     <string name="wp_import_folder_desc">اختيار مجلد مشروع كامل مع كافة الأصول والخطوط والصور</string>
     <string name="wp_import_archive">إضافة أرشيف مضغوط</string>
     <string name="wp_import_archive_desc">فحص محتويات ZIP واكتشاف المشاريع ومعاينتها بأمان</string>
@@ -30,7 +30,7 @@
     <string name="wp_recent_previews">المعاينات الأخيرة</string>
     <string name="wp_library_title">مكتبة معاينة الويب</string>
     <string name="wp_library_search_hint">ابحث في المكتبة بالاسم أو نقطة الدخول أو المسار</string>
-    <string name="wp_library_empty">لا توجد مشاريع ويب في المكتبة بعد.\nاضغط على «إضافة مشروع ويب» أو اضغط مطولاً على أي ملف HTML أو مجلد أو ZIP في مدير الملفات.</string>
+    <string name="wp_library_empty">لا توجد مشاريع ويب في المكتبة بعد.\nاضغط على «إضافة مشروع ويب» أو اضغط مطولًا على أي ملف HTML أو مجلد أو ZIP في مدير الملفات.</string>
     <string name="wp_no_project_selected">لم يتم تحديد مشروع ويب. اختر مشروعاً من المكتبة أو قم باستيراد مشروع جديد.</string>
     <string name="wp_select_project">اختيار مشروع</string>
     <string name="wp_switch_project">تبديل المشروع</string>
@@ -49,7 +49,7 @@
     <string name="wp_imported_at">تاريخ الاستيراد: %1$s</string>
     <string name="wp_last_previewed">آخر معاينة: %1$s</string>
     <string name="wp_never_previewed">لم تتم معاينته بعد</string>
-    <string name="wp_missing_deps_count">%1$d اعتماديات مفقودة</string>
+    <string name="wp_missing_deps_count">%1$d تبعيات مفقودة</string>
 
     <string name="wp_action_open_preview">فتح في معاينة الويب</string>
     <string name="wp_action_open_project_preview">فتح في معاينة المشروع</string>
@@ -60,7 +60,7 @@
     <string name="wp_action_rename">إعادة تسمية الاسم المعروض</string>
     <string name="wp_action_change_entry">تغيير ملف الدخول HTML</string>
     <string name="wp_action_rescan">إعادة فحص المشروع</string>
-    <string name="wp_action_refresh_deps">تحديث الاعتماديات</string>
+    <string name="wp_action_refresh_deps">تحديث التبعيات</string>
     <string name="wp_action_remove">إزالة من المكتبة</string>
 
     <string name="wp_added_to_library">تمت إضافة «%1$s» إلى مكتبة معاينة الويب</string>
@@ -91,7 +91,7 @@
     <string name="wp_ri_preset_mobile_s">هاتف صغير</string>
     <string name="wp_ri_preset_mobile_m">هاتف متوسط</string>
     <string name="wp_ri_preset_mobile_l">هاتف كبير</string>
-    <string name="wp_ri_preset_tablet">تابلت</string>
+    <string name="wp_ri_preset_tablet">جهاز لوحي</string>
     <string name="wp_ri_preset_desktop">سطح مكتب</string>
     <string name="wp_ri_preset_custom">مخصص</string>
     <string name="wp_ri_width_hint">العرض</string>
@@ -131,7 +131,7 @@
     <string name="wp_struct_root">المسار: %1$s</string>
     <string name="wp_struct_counts">HTML: %1$d · CSS: %2$d · JS: %3$d · صور: %4$d · خطوط: %5$d</string>
     <string name="wp_struct_entries">نقاط الدخول HTML</string>
-    <string name="wp_struct_missing_deps">الاعتماديات المرجعية المفقودة</string>
+    <string name="wp_struct_missing_deps">التبعيات المرجعية المفقودة</string>
     <string name="wp_struct_no_missing">جميع الروابط المحلية المكتشفة متوفرة.</string>
     <string name="wp_external_link_title">فتح رابط خارجي؟</string>
     <string name="wp_external_link_msg">تم منع المعاينة من الانتقال تلقائياً إلى رابط خارجي:\n%1$s\n\nهل تريد فتحه في متصفح خارجي؟</string>
@@ -154,7 +154,7 @@
     <string name="wp_open_subtitle_html">ملف HTML (%1$s)</string>
     <string name="wp_open_subtitle_folder">مجلد مشروع ويب</string>
     <string name="wp_open_subtitle_zip">أرشيف مضغوط (%1$s)</string>
-    <string name="wp_open_incomplete_warning">مشروع غير مكتمل: %1$d اعتماديات مفقودة (%2$s)</string>
+    <string name="wp_open_incomplete_warning">مشروع غير مكتمل: %1$d تبعيات مفقودة (%2$s)</string>
 
     <!-- شاشة إجراءات الملف (SharedEntryActivity) -->
     <string name="shared_entry_web_preview">معاينة الكود</string>
@@ -197,7 +197,7 @@
     <string name="wp_lc_new_file">ملف جديد في المشروع</string>
     <string name="wp_lc_new_file_hint">مثال: css/theme.css أو about.html</string>
     <string name="wp_lc_new_file_error">المسار غير صالح أو الملف موجود بالفعل داخل المشروع.</string>
-    <string name="wp_lc_cursor_pos">Ln %1$d, Col %2$d</string>
+    <string name="wp_lc_cursor_pos">سطر %1$d، عمود %2$d</string>
     <string name="wp_lc_tracking_fallback_js">سطر JS %1$d (لا يوجد عنصر DOM ثابت)</string>
     <string name="wp_lc_tracking_no_match">لم يتم العثور على عنصر مطابق في المعاينة</string>
     <string name="wp_lc_tracking_source_jumped">تم الانتقال إلى %1$s (سطر %2$d)</string>

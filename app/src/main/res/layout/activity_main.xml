@@ -73,6 +73,23 @@
                     android:contentDescription="@string/more"
                     app:tint="?attr/colorOnSurface"
                     android:background="?attr/selectableItemBackgroundBorderless" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/build"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:minWidth="0dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textSize="13sp"
+                    android:contentDescription="@string/compile_project"
+                    android:text="@string/compile_project"
+                    app:icon="@drawable/gavel_24px"
+                    app:iconSize="18dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -185,18 +202,6 @@
                     </FrameLayout>
                 </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
             </LinearLayout>
-            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-                android:id="@+id/build"
-                android:visibility="gone"
-                android:layout_above="@id/bottomBar"
-                android:layout_alignParentEnd="true"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:contentDescription="@string/compile_project"
-                android:text="@string/compile_project"
-                app:icon="@drawable/gavel_24px"
-                android:layout_margin="24dp"
-                app:elevation="8dp" />
 
             <!-- Same-pane paste mode: long-pressing Copy/Move in the file menu
                  parks the selection here while the user navigates the SAME pane
