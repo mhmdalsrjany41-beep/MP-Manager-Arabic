@@ -2876,4 +2876,7 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="enter">Enter</string>
     <string name="password_saved_for_session">Password saved for this session</string>
     <string name="folder_items_count">%d items</string>
+    <string name="update_downloading">Downloading %1$d%%</string>
+    <string name="update_download_failed">Download failed</string>
+    <string name="update_retry">Retry</string>
 </resources>

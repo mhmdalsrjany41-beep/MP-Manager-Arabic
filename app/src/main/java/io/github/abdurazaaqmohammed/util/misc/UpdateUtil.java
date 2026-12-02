@@ -132,18 +132,8 @@ public class UpdateUtil {
                             .setTitle(rss.getString(R.string.new_ver, release.version)).setView(tv)
                             .setPositiveButton(rss.getString(R.string.update), (dialog, which) -> {
                                 prefs.edit().putString(PREF_PENDING_VERSION, release.version).apply();
-                                DownloadManager.Request request = new DownloadManager.Request(
-                                        Uri.parse(link))
-                                        .setTitle(filename).setDescription(filename)
-                                        .setMimeType("application/vnd.android.package-archive")
-                                        .setDestinationInExternalPublicDir(
-                                                Environment.DIRECTORY_DOWNLOADS, filename)
-                                        .setNotificationVisibility(
-                                                DownloadManager.Request.VISIBILITY_VISIBLE
-                                                        | DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                                long downloadId = ((DownloadManager) context.getSystemService(DOWNLOAD_SERVICE)).enqueue(request);
-                                                prefs.edit().putLong(PREF_DOWNLOAD_ID, downloadId).apply();
-                                            })
+                                startDownload(context, link, filename);
+                            })
                                     .setNegativeButton(rss.getString(R.string.update_open_release), (dialog, which) -> context
                                             .startActivity(new Intent(Intent.ACTION_VIEW).setData(Uri.parse(
                                                     "https://github.com/mhmdalsrjany41-beep/MP-Manager-Arabic/releases/tag/" + release.version))))
@@ -160,6 +150,100 @@ public class UpdateUtil {
                 if (toast) Extensions.showMessage(context, R.string.failed_to_check_for_update);
             }
         });
+    }
+
+    private static void startDownload(AppCompatActivity context, String link, String filename) {
+        Resources rss = context.getResources();
+        float d = rss.getDisplayMetrics().density;
+        android.widget.LinearLayout box = new android.widget.LinearLayout(context);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (24 * d);
+        box.setPadding(pad, pad, pad, pad / 2);
+        android.widget.TextView label = new android.widget.TextView(context);
+        label.setTextSize(16);
+        android.widget.ProgressBar bar = new android.widget.ProgressBar(context, null,
+                android.R.attr.progressBarStyleHorizontal);
+        bar.setMax(100);
+        bar.setIndeterminate(true);
+        box.addView(label);
+        box.addView(bar, new android.widget.LinearLayout.LayoutParams(-1, -2));
+        label.setText(rss.getString(R.string.update_downloading, 0));
+
+        final DownloadManager dm = (DownloadManager) context.getSystemService(DOWNLOAD_SERVICE);
+        final long[] id = {-1};
+        final boolean[] stop = {false};
+        final AlertDialog[] dlg = new AlertDialog[1];
+        dlg[0] = new MaterialAlertDialogBuilder(context)
+                .setView(box).setCancelable(false)
+                .setNegativeButton(rss.getString(android.R.string.cancel), (x, w) -> {
+                    stop[0] = true;
+                    try { if (id[0] != -1) dm.remove(id[0]); } catch (Exception ignored) { }
+                })
+                .create();
+        dlg[0].show();
+        try {
+            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(link))
+                    .setTitle(filename).setDescription(filename)
+                    .setMimeType("application/vnd.android.package-archive")
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, filename)
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE);
+            id[0] = dm.enqueue(request);
+        } catch (Exception e) {
+            dlg[0].dismiss();
+            downloadFailed(context, link, filename);
+            return;
+        }
+        Runnable[] poll = new Runnable[1];
+        poll[0] = () -> {
+            if (stop[0] || context.isFinishing() || context.isDestroyed()) return;
+            int status = -1;
+            long got = 0, total = 0;
+            String uri = null;
+            try (android.database.Cursor c = dm.query(new DownloadManager.Query().setFilterById(id[0]))) {
+                if (c != null && c.moveToFirst()) {
+                    status = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                    got = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                    total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                    uri = c.getString(c.getColumnIndexOrThrow(DownloadManager.COLUMN_LOCAL_URI));
+                } else {
+                    dlg[0].dismiss();
+                    return;
+                }
+            } catch (Exception ignored) { }
+            if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                dlg[0].dismiss();
+                try {
+                    java.io.File f = new java.io.File(Uri.parse(uri).getPath());
+                    io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(context, f);
+                } catch (Exception e) {
+                    downloadFailed(context, link, filename);
+                }
+                return;
+            }
+            if (status == DownloadManager.STATUS_FAILED) {
+                dlg[0].dismiss();
+                try { dm.remove(id[0]); } catch (Exception ignored) { }
+                downloadFailed(context, link, filename);
+                return;
+            }
+            if (total > 0) {
+                int pct = (int) (got * 100 / total);
+                bar.setIndeterminate(false);
+                bar.setProgress(pct);
+                label.setText(rss.getString(R.string.update_downloading, pct));
+            }
+            MAIN_HANDLER.postDelayed(poll[0], 300);
+        };
+        MAIN_HANDLER.postDelayed(poll[0], 300);
+    }
+
+    private static void downloadFailed(AppCompatActivity context, String link, String filename) {
+        Resources rss = context.getResources();
+        new MaterialAlertDialogBuilder(context)
+                .setMessage(rss.getString(R.string.update_download_failed))
+                .setPositiveButton(rss.getString(R.string.update_retry), (x, w) -> startDownload(context, link, filename))
+                .setNegativeButton(rss.getString(android.R.string.cancel), null)
+                .show();
     }
 
     /**
