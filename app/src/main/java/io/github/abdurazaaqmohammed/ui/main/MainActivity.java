@@ -3164,7 +3164,21 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
         reloadPane(lastPaneSelected == 1, true);
     }
 
+    /** Single pane (default) hides the second pane so only the opened folder shows. */
+    public void applyPaneMode() {
+        boolean dual = PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false);
+        int vis = dual ? View.VISIBLE : View.GONE;
+        View p2 = findViewById(R.id.swipeRefreshPane2);
+        if (p2 != null) p2.setVisibility(vis);
+        View div = findViewById(R.id.panesDivider);
+        if (div != null) div.setVisibility(vis);
+        View sync = findViewById(R.id.syncPaneButton);
+        if (sync != null) sync.setVisibility(vis);
+        if (!dual) lastPaneSelected = 1;
+    }
+
     private void setupPullToRefresh() {
+        applyPaneMode();
         ((SwipeRefreshLayout) findViewById(R.id.swipeRefreshPane1)).setOnRefreshListener(() -> refreshPane(true));
         ((SwipeRefreshLayout) findViewById(R.id.swipeRefreshPane2)).setOnRefreshListener(() -> refreshPane(false));
     }

@@ -32,6 +32,7 @@ public final class RightMenuOrder {
     public static final String DUPLICATES = "duplicates";
     public static final String LARGEST = "largest_files";
     public static final String RECENT = "recent_files";
+    public static final String DUAL_PANE = "dual_pane";
     public static final String PREFERENCES = "preferences";
     public static final String EXIT = "exit";
 
@@ -46,6 +47,7 @@ public final class RightMenuOrder {
             SELECT_ALL,
             SORT,
             COMPARE_FOLDERS,
+            DUAL_PANE,
             DUPLICATES,
             LARGEST,
             RECENT,
@@ -132,6 +134,7 @@ public final class RightMenuOrder {
             case DUPLICATES: return context.getString(R.string.dup_menu);
             case LARGEST: return context.getString(R.string.largest_title);
             case RECENT: return context.getString(R.string.recent_title);
+            case DUAL_PANE: return context.getString(R.string.dual_pane);
             case PREFERENCES: return context.getString(R.string.preferences);
             case EXIT: return context.getString(R.string.exit);
             default: return id;
@@ -160,6 +163,7 @@ public final class RightMenuOrder {
             case DUPLICATES: return R.drawable.baseline_compare_24;
             case LARGEST: return R.drawable.folder_24px;
             case RECENT: return R.drawable.baseline_info_24;
+            case DUAL_PANE: return R.drawable.baseline_swap_horiz_24;
             case PREFERENCES: return R.drawable.baseline_settings_24;
             case EXIT: return R.drawable.baseline_exit_to_app_24;
             default: return R.drawable.baseline_info_24;

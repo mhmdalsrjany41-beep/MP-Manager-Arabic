@@ -2890,4 +2890,5 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="largest_scanning">Scanning for the largest files…</string>
     <string name="recent_title">Recent files</string>
     <string name="recent_scanning">Scanning for recent files…</string>
+    <string name="dual_pane">Dual pane view</string>
 </resources>

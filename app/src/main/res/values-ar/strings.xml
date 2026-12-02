@@ -2833,4 +2833,5 @@
     <string name="largest_scanning">جاري البحث عن أكبر الملفات</string>
     <string name="recent_title">الملفات الأخيرة</string>
     <string name="recent_scanning">جاري البحث عن الملفات الأخيرة</string>
+    <string name="dual_pane">عرض لوحتين</string>
 </resources>

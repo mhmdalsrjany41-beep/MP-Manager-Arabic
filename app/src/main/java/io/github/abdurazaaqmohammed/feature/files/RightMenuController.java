@@ -126,6 +126,15 @@ public class RightMenuController {
                         addRightDrawerItem(container, R.drawable.ic_arrow_up_mt, activity.getString(R.string.minimized_processes), v -> executeAction(id));
                     }
                     break;
+                case RightMenuOrder.DUAL_PANE:
+                    addRightDrawerCheckbox(container, R.drawable.baseline_swap_horiz_24,
+                            activity.getString(R.string.dual_pane),
+                            prefs.getBoolean("dual_pane", false),
+                            (buttonView, isChecked) -> {
+                                prefs.edit().putBoolean("dual_pane", isChecked).apply();
+                                activity.applyPaneMode();
+                            });
+                    break;
                 case RightMenuOrder.DUPLICATES:
                     addRightDrawerItem(container, R.drawable.baseline_compare_24, activity.getString(R.string.dup_menu), v -> executeAction(id));
                     break;
@@ -232,6 +241,12 @@ public class RightMenuController {
             case RightMenuOrder.COMPARE_FOLDERS:
                 activity.performFolderCompare();
                 return true;
+            case RightMenuOrder.DUAL_PANE: {
+                boolean on = !prefs.getBoolean("dual_pane", false);
+                prefs.edit().putBoolean("dual_pane", on).apply();
+                activity.applyPaneMode();
+                return true;
+            }
             case RightMenuOrder.DUPLICATES:
                 FolderInsights.findDuplicates(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
                 return true;
