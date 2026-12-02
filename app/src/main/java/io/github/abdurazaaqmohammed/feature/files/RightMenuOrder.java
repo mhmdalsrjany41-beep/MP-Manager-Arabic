@@ -29,6 +29,9 @@ public final class RightMenuOrder {
     public static final String SET_AS_HOME = "set_as_home";
     public static final String SWAP_PANES = "swap_panes";
     public static final String COMPARE_FOLDERS = "compare_folders";
+    public static final String DUPLICATES = "duplicates";
+    public static final String LARGEST = "largest_files";
+    public static final String RECENT = "recent_files";
     public static final String PREFERENCES = "preferences";
     public static final String EXIT = "exit";
 
@@ -43,6 +46,9 @@ public final class RightMenuOrder {
             SELECT_ALL,
             SORT,
             COMPARE_FOLDERS,
+            DUPLICATES,
+            LARGEST,
+            RECENT,
             SHOW_SYSTEM_HIDDEN,
             SHOW_MANUAL_HIDDEN,
             SHOW_FOLDER_SIZE,
@@ -123,6 +129,9 @@ public final class RightMenuOrder {
             case SET_AS_HOME: return context.getString(R.string.set_as_home);
             case SWAP_PANES: return context.getString(R.string.menu_swap_panes);
             case COMPARE_FOLDERS: return context.getString(R.string.compare_folders);
+            case DUPLICATES: return context.getString(R.string.dup_menu);
+            case LARGEST: return context.getString(R.string.largest_title);
+            case RECENT: return context.getString(R.string.recent_title);
             case PREFERENCES: return context.getString(R.string.preferences);
             case EXIT: return context.getString(R.string.exit);
             default: return id;
@@ -148,6 +157,9 @@ public final class RightMenuOrder {
             case ADD_BOOKMARK: return R.drawable.baseline_bookmark_24;
             case SET_AS_HOME: return R.drawable.baseline_home_24;
             case SWAP_PANES: return R.drawable.baseline_swap_horiz_24;
+            case DUPLICATES: return R.drawable.baseline_compare_24;
+            case LARGEST: return R.drawable.folder_24px;
+            case RECENT: return R.drawable.baseline_info_24;
             case PREFERENCES: return R.drawable.baseline_settings_24;
             case EXIT: return R.drawable.baseline_exit_to_app_24;
             default: return R.drawable.baseline_info_24;

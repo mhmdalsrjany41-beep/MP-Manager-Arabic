@@ -2879,4 +2879,15 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="update_downloading">Downloading %1$d%%</string>
     <string name="update_download_failed">Download failed</string>
     <string name="update_retry">Retry</string>
+    <string name="dup_menu">Find duplicate files</string>
+    <string name="dup_scanning">Scanning for duplicates…</string>
+    <string name="dup_none">No duplicate files found in this folder.</string>
+    <string name="dup_title">%1$d duplicate groups, %2$s reclaimable</string>
+    <string name="dup_delete_selected">Delete selected</string>
+    <string name="dup_delete_confirm">Delete %1$d files (%2$s)? This cannot be undone.</string>
+    <string name="dup_deleted">Deleted %1$d of %2$d files</string>
+    <string name="largest_title">Largest files</string>
+    <string name="largest_scanning">Scanning for the largest files…</string>
+    <string name="recent_title">Recent files</string>
+    <string name="recent_scanning">Scanning for recent files…</string>
 </resources>

@@ -126,7 +126,16 @@ public class RightMenuController {
                         addRightDrawerItem(container, R.drawable.ic_arrow_up_mt, activity.getString(R.string.minimized_processes), v -> executeAction(id));
                     }
                     break;
-                case RightMenuOrder.SHOW_SYSTEM_HIDDEN:
+                case RightMenuOrder.DUPLICATES:
+                FolderInsights.findDuplicates(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.LARGEST:
+                FolderInsights.largestFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.RECENT:
+                FolderInsights.recentFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.SHOW_SYSTEM_HIDDEN:
                     addRightDrawerCheckbox(container, R.drawable.visibility_off_24px,
                             activity.getString(R.string.menu_show_system_hidden),
                             prefs.getBoolean("show_system_hidden", false),
