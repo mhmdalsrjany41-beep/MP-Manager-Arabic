@@ -123,7 +123,10 @@ public class ApkModuleXmlDecoder extends ApkModuleDecoder implements Predicate<E
         logVerbose(inputSource.getAlias());
         try{
             inputSource.write(file);
-        }catch (java.util.zip.ZipException | java.io.EOFException e){
+        }catch (IOException e){
+            if(!isCorruptDataError(e)){
+                throw e;
+            }
             if(file.exists()){
                 file.delete();
             }

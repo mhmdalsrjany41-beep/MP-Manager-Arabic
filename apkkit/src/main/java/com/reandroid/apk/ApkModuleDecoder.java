@@ -58,6 +58,7 @@ public abstract class ApkModuleDecoder extends ApkModuleCoder{
     }
     public final void decode(File mainDirectory) throws IOException{
         initialize();
+        SKIPPED_CORRUPT_ENTRIES.clear();
         decodeArchiveInfo(mainDirectory);
         decodeUncompressedFiles(mainDirectory);
 
@@ -74,7 +75,6 @@ public abstract class ApkModuleDecoder extends ApkModuleCoder{
 
     public void extractRootFiles(File mainDirectory) throws IOException {
         logMessage("Extracting root files ...");
-        SKIPPED_CORRUPT_ENTRIES.clear();
         File rootDir = new File(mainDirectory, ApkUtil.ROOT_NAME);
         List<InputSource> remaining = new ArrayList<>();
         for(InputSource inputSource:apkModule.getInputSources()){
@@ -238,11 +238,26 @@ public abstract class ApkModuleDecoder extends ApkModuleCoder{
     public static final java.util.List<String> SKIPPED_CORRUPT_ENTRIES =
             new java.util.concurrent.CopyOnWriteArrayList<>();
 
+    static boolean isCorruptDataError(IOException e){
+        Throwable t = e;
+        while(t != null){
+            if(t instanceof java.util.zip.ZipException || t instanceof java.io.EOFException
+                    || t instanceof java.util.zip.DataFormatException){
+                return true;
+            }
+            t = t.getCause();
+        }
+        return false;
+    }
+
     private void extractRootFile(File rootDir, InputSource inputSource) throws IOException {
         File file = inputSource.toFile(rootDir);
         try {
             inputSource.write(file);
-        } catch (java.util.zip.ZipException | java.io.EOFException e) {
+        } catch (IOException e) {
+            if(!isCorruptDataError(e)){
+                throw e;
+            }
             // Corrupt or non-standard compressed entry (common in protected APKs).
             // Skip it instead of failing the whole decompile.
             if(file.exists()){
