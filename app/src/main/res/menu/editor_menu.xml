@@ -10,73 +10,73 @@
     <item
         android:icon="@drawable/ic_navigation"
         android:id="@+id/navigation"
-        android:title="Navigation"
+        android:title="@string/l10n_navigation"
         app:showAsAction="always" />
     <item
         android:icon="@drawable/ic_undo_grey"
         android:id="@+id/undo"
-        android:title="Undo"
+        android:title="@string/l10n_undo"
         app:showAsAction="always" />
     <item
         android:icon="@drawable/ic_redo_grey"
         android:id="@+id/redo"
-        android:title="Redo"
+        android:title="@string/l10n_redo"
         app:showAsAction="always" />
     <item
         android:icon="@drawable/ic_save"
         android:id="@+id/save"
-        android:title="Save"
+        android:title="@string/l10n_save"
         app:showAsAction="always" />
     <item
         app:showAsAction="always"
         android:icon="@drawable/ic_edit_mt"
         android:id="@+id/edit_menu"
-        android:title="Edit">
+        android:title="@string/l10n_edit">
         <menu>
             <item
                 android:id="@+id/copy_line"
                 android:icon="@drawable/baseline_content_copy_24"
-                android:title="Copy line" />
+                android:title="@string/l10n_copy_line" />
             <item
                 android:id="@+id/cut_line"
                 android:icon="@drawable/baseline_content_cut_24"
-                android:title="Cut line" />
+                android:title="@string/l10n_cut_line" />
             <item
                 android:id="@+id/delete_line"
                 android:icon="@drawable/ic_delete_mt"
-                android:title="Delete line" />
+                android:title="@string/l10n_delete_line" />
             <item
                 android:id="@+id/empty_line"
                 android:icon="@drawable/ic_empty_mt"
-                android:title="Empty line" />
+                android:title="@string/l10n_empty_line" />
             <item
                 android:id="@+id/replace_line"
                 android:icon="@drawable/ic_replace_mt"
-                android:title="Replace line" />
+                android:title="@string/l10n_replace_line" />
             <item
                 android:id="@+id/duplicate_line"
                 android:icon="@drawable/ic_duplicate_mt"
-                android:title="Duplicate line" />
+                android:title="@string/l10n_duplicate_line" />
             <item
                 android:id="@+id/convert_uppercase"
                 android:icon="@drawable/ic_uppercase_mt"
-                android:title="Convert to uppercase" />
+                android:title="@string/l10n_convert_to_uppercase" />
             <item
                 android:id="@+id/convert_lowercase"
                 android:icon="@drawable/ic_lowercase_mt"
-                android:title="Convert to lowercase" />
+                android:title="@string/l10n_convert_to_lowercase" />
             <item
                 android:id="@+id/increase_indent"
                 android:icon="@drawable/ic_right_arrow_mt"
-                android:title="Increase Indent" />
+                android:title="@string/l10n_increase_indent" />
             <item
                 android:id="@+id/decrease_indent"
                 android:icon="@drawable/ic_left_arrow_mt"
-                android:title="Decrease Indent" />
+                android:title="@string/l10n_decrease_indent" />
             <item
                 android:id="@+id/toggle_comment"
                 android:icon="@drawable/ic_hash_mt"
-                android:title="Toggle comment" />
+                android:title="@string/l10n_toggle_comment" />
             <item
                 android:id="@+id/compress_code"
                 android:icon="@drawable/ic_compress_code_mt"
@@ -95,7 +95,7 @@
         app:showAsAction="always"
         android:icon="@drawable/baseline_more_vert_24"
         android:id="@+id/action_more"
-        android:title="More">
+        android:title="@string/l10n_more">
         <menu>
             <item
                 android:id="@+id/action_search_panel"
@@ -104,7 +104,7 @@
             <item
                 android:id="@+id/smali2java"
                 android:icon="@drawable/ic_java_mt"
-                android:title="Smali to Java" />
+                android:title="@string/l10n_smali_to_java" />
             <item
                 android:id="@+id/view_smali"
                 android:icon="@drawable/code_24px"
@@ -112,7 +112,7 @@
             <item
                 android:id="@+id/smali_instruction"
                 android:icon="@drawable/ic_instruction_query_mt"
-                android:title="Instructions query" />
+                android:title="@string/l10n_instructions_query" />
             <item
                 android:id="@+id/syntax"
                 android:icon="@drawable/baseline_text_snippet_24"
@@ -128,7 +128,7 @@
             <item
                 android:id="@+id/jumpToLine"
                 android:icon="@drawable/ic_jump_line_mt"
-                android:title="Jump to line" />
+                android:title="@string/l10n_jump_to_line" />
             <item
                 android:id="@+id/start_of_line"
                 android:icon="@drawable/text_select_jump_to_beginning_24px"
@@ -142,21 +142,21 @@
                     android:id="@+id/wrap_text"
                     android:icon="@drawable/ic_wrap_text_mt"
                     android:checked="false"
-                    android:title="Wrap word" />
+                    android:title="@string/l10n_wrap_word" />
                 <item
                     android:id="@+id/read_only"
                     android:icon="@drawable/ic_eye_mt"
                     android:checked="false"
-                    android:title="Read-only mode" />
+                    android:title="@string/l10n_read_only_mode" />
             </group>
             <item
                 android:id="@+id/preference"
                 android:icon="@drawable/ic_setting_mt"
-                android:title="Preference" />
+                android:title="@string/l10n_preference" />
             <item
                 android:id="@+id/close"
                 android:icon="@drawable/ic_close_mt"
-                android:title="Close" />
+                android:title="@string/l10n_close" />
         </menu>
     </item>
 </menu>

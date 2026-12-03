@@ -143,7 +143,7 @@ implements SharedPreferences.OnSharedPreferenceChangeListener {
 	private boolean validateAndSetApiKey(Preference preference, String apiKey) {
 		apiKey = apiKey.trim();
 		if (apiKey.isEmpty()) {
-			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), "Input key");
+			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), getString(R.string.l10n_input_key));
 			return false;
 		}
 		preference.setSummary(formatApiKeySummary(apiKey));
@@ -151,7 +151,7 @@ implements SharedPreferences.OnSharedPreferenceChangeListener {
 	}
 	
 	private String formatApiKeySummary(String apiKey) {
-		return apiKey.isEmpty() ? "API Key not set" : 
+		return apiKey.isEmpty() ? getString(R.string.l10n_api_key_not_set) : 
 		"••••••••" + apiKey.substring(Math.max(0, apiKey.length() - 4));
 	}
 	
@@ -160,23 +160,23 @@ implements SharedPreferences.OnSharedPreferenceChangeListener {
 			startActivity(new Intent(Intent.ACTION_VIEW, 
 			Uri.parse("https://aistudio.google.com/app/u/0/apikey")));
 		} catch (Exception e) {
-			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), "No browser found");
+			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), getString(R.string.l10n_no_browser_found));
 		}
 	}
 	private void refreshGeminiModels() {
 		Context ctx = getActivity();
 		if (ctx == null) return;
 		if (getChatGptApiKey(ctx).trim().isEmpty()) {
-			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), "Set API key first");
+			io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), getString(R.string.l10n_set_api_key_first));
 			return;
 		}
-		io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), "Fetching models");
+		io.github.codehasan.colorpicker.extensions.Extensions.showMessage(getActivity(), getString(R.string.l10n_fetching_models));
 		fetchGeminiModels(ctx, models -> {
 			Activity a = getActivity();
 			if (a == null) return;
 			AppExecutors.runOnUiIfAlive(a, () -> {
 				if (models.isEmpty()) {
-					io.github.codehasan.colorpicker.extensions.Extensions.showMessage(a, "No Gemini models found");
+					io.github.codehasan.colorpicker.extensions.Extensions.showMessage(a, a.getString(R.string.l10n_no_gemini_models_found));
 					return;
 				}
 				ListPreference modelPref = findPreference(KEY_GEMINI_MODEL);

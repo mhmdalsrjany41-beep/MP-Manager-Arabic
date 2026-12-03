@@ -424,10 +424,36 @@ public class SettingsController {
         if (btnImport != null) btnImport.setOnClickListener(v -> performImportSettings());
 
         setupShortcutsSettings(settingsDialog);
+        setupGithubTokenSettings(settingsDialog);
         setupClearCache(settingsDialog);
 
         settingsDialog.findViewById(R.id.about).setOnClickListener(v -> new UIHelper(activity).showAboutDialog());
         setupPluginSettings(settingsDialog, settings);
+    }
+
+    private void setupGithubTokenSettings(ViewFinder root) {
+        android.widget.EditText et = root.findViewById(R.id.githubTokenEt);
+        TextView status = root.findViewById(R.id.githubTokenStatus);
+        MaterialButton save = root.findViewById(R.id.btnGithubTokenSave);
+        MaterialButton clear = root.findViewById(R.id.btnGithubTokenClear);
+        if (et == null || save == null || clear == null) return;
+        Runnable refresh = () -> status.setText(io.github.abdurazaaqmohammed.util.misc.GithubBuild.getToken(activity).isEmpty()
+                ? R.string.gh_token_status_none : R.string.gh_token_status_set);
+        refresh.run();
+        save.setOnClickListener(v -> {
+            String s = et.getText() == null ? "" : et.getText().toString().trim();
+            if (s.isEmpty()) return;
+            io.github.abdurazaaqmohammed.util.misc.GithubBuild.setToken(activity, s);
+            et.setText("");
+            refresh.run();
+            io.github.codehasan.colorpicker.extensions.Extensions.showMessage(activity, activity.getString(R.string.gh_token_saved));
+        });
+        clear.setOnClickListener(v -> {
+            io.github.abdurazaaqmohammed.util.misc.GithubBuild.setToken(activity, "");
+            et.setText("");
+            refresh.run();
+            io.github.codehasan.colorpicker.extensions.Extensions.showMessage(activity, activity.getString(R.string.gh_token_removed));
+        });
     }
 
     private void setupShortcutsSettings(ViewFinder root) {

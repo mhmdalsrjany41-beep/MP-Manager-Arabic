@@ -2437,6 +2437,11 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                         return;
                     }
                 }
+                File gradleRoot = io.github.abdurazaaqmohammed.util.misc.GithubBuild.findGradleRoot(folder);
+                if (gradleRoot != null) {
+                    io.github.abdurazaaqmohammed.util.misc.GithubBuild.start(this, gradleRoot);
+                    return;
+                }
                 Extensions.showMessage(this, R.string.open_project_first);
             });
         }

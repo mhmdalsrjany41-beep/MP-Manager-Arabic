@@ -1,79 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory app:title="Appearance">
+    <PreferenceCategory app:title="@string/l10n_appearance">
         <ListPreference
             app:key="font_type"
-            app:title="Editor Font"
+            app:title="@string/l10n_editor_font"
             app:entries="@array/font_styles"
             app:entryValues="@array/font_style_values"
             app:defaultValue="normal" />
 
         <ListPreference
             app:key="font_size"
-            app:title="Font Size"
+            app:title="@string/l10n_font_size"
             app:entries="@array/font_sizes"
             app:entryValues="@array/font_size_values"
             app:defaultValue="14" />
 
         <SwitchPreferenceCompat
             app:key="show_indent_guide"
-            app:title="Show Indent Guides"
+            app:title="@string/l10n_show_indent_guides"
             app:defaultValue="true" />
 
         <SwitchPreferenceCompat
             app:key="show_line_numbers"
-            app:title="Show Line Numbers"
+            app:title="@string/l10n_show_line_numbers"
             app:defaultValue="true" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="Function">
+    <PreferenceCategory app:title="@string/l10n_function">
         <SwitchPreferenceCompat
             app:key="auto_complete"
-            app:title="Auto-complete suggestions"
+            app:title="@string/l10n_auto_complete_suggestions"
             app:defaultValue="true" />
 
         <SwitchPreferenceCompat
             app:key="auto_complete_new_line_only"
-            app:title="Suggestions on new lines only"
+            app:title="@string/l10n_suggestions_on_new_lines_only"
             app:defaultValue="false"
             app:dependency="auto_complete" />
 
         <Preference
             app:key="floating_menu"
-            app:title="Edit floating menus" />
+            app:title="@string/l10n_edit_floating_menus" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="AI Preference (Gemini AI)">
+    <PreferenceCategory app:title="@string/l10n_ai_preference_gemini_ai">
         <EditTextPreference
             app:key="gemini_api_key"
-            app:title="API Key"
-            app:dialogTitle="Enter API Key"
+            app:title="@string/l10n_api_key"
+            app:dialogTitle="@string/l10n_enter_api_key"
             app:defaultValue="" />
 
         <ListPreference
             app:key="gemini_model"
-            app:title="Gemini model"
+            app:title="@string/l10n_gemini_model"
             app:entries="@array/gemini_model_entries"
             app:entryValues="@array/gemini_model_values"
             app:defaultValue="gemini-3.5-flash-lite" />
 
         <Preference
             app:key="gemini_refresh_models"
-            app:title="Refresh model list" />
+            app:title="@string/l10n_refresh_model_list" />
 
         <Preference
             app:key="gemini_disclaimer"
-            app:title="AI usage notice"
+            app:title="@string/l10n_ai_usage_notice"
             app:selectable="false" />
 
         <SwitchPreferenceCompat
             app:key="edit_ai_prompt"
-            app:title="Custom prompt"
+            app:title="@string/l10n_custom_prompt"
             app:defaultValue="false" />
 
         <Preference
             app:key="gemini_website"
-            app:title="Get API Key" />
+            app:title="@string/l10n_get_api_key" />
     </PreferenceCategory>
 </PreferenceScreen>

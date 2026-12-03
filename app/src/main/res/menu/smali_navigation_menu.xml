@@ -16,7 +16,7 @@
         app:showAsAction="always"
         android:icon="@drawable/baseline_swap_horiz_24"
         android:id="@+id/strings_list"
-        android:title="Show Strings"/>    
+        android:title="@string/l10n_show_strings"/>    
     <item
         app:showAsAction="always"
         android:icon="@drawable/ic_close_mt"

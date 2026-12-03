@@ -153,7 +153,7 @@ public class EditorSettingsActivity extends BaseActivity {
                 apiKeyPref.setOnPreferenceChangeListener((preference, newValue) -> {
                     String apiKey = ((String) newValue).trim();
                     if (apiKey.isEmpty()) {
-                        showSnack("Input key");
+                        showSnack(getString(R.string.l10n_input_key));
                         return false;
                     }
                     preference.setSummary(formatApiKeySummary(apiKey));
@@ -192,16 +192,16 @@ public class EditorSettingsActivity extends BaseActivity {
             Context ctx = getContext();
             if (ctx == null) return;
             if (modder.hub.dexeditor.fragment.SettingsFragment.getChatGptApiKey(ctx).trim().isEmpty()) {
-                if (manual) showSnack("Set API key first");
+                if (manual) showSnack(getString(R.string.l10n_set_api_key_first));
                 return;
             }
-            if (manual) showSnack("Fetching models");
+            if (manual) showSnack(getString(R.string.l10n_fetching_models));
             modder.hub.dexeditor.fragment.SettingsFragment.fetchGeminiModels(ctx, models -> {
                 Activity a = getActivity();
                 if (a == null || !isAdded()) return;
                 io.github.abdurazaaqmohammed.util.misc.AppExecutors.runOnUiIfAlive(a, () -> {
                     if (models.isEmpty()) {
-                        if (manual) showSnack("No Gemini models found");
+                        if (manual) showSnack(getString(R.string.l10n_no_gemini_models_found));
                         return;
                     }
                     ListPreference modelPref = findPreference("gemini_model");
@@ -221,7 +221,7 @@ public class EditorSettingsActivity extends BaseActivity {
         }
 
         private static String formatApiKeySummary(String apiKey) {
-            return apiKey.isEmpty() ? "API Key not set" :
+            return apiKey.isEmpty() ? getString(R.string.l10n_api_key_not_set) :
                     "••••••••" + apiKey.substring(Math.max(0, apiKey.length() - 4));
         }
 
@@ -230,7 +230,7 @@ public class EditorSettingsActivity extends BaseActivity {
                 startActivity(new Intent(Intent.ACTION_VIEW,
                         Uri.parse("https://aistudio.google.com/app/u/0/apikey")));
             } catch (Exception e) {
-                showSnack("No browser found");
+                showSnack(getString(R.string.l10n_no_browser_found));
             }
         }
 
