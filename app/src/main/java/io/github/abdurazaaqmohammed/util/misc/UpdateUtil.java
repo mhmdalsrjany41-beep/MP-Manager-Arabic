@@ -275,9 +275,11 @@ public class UpdateUtil {
      */
     private static AppRelease latestAppRelease(String json) throws Exception {
         JSONArray releases = new JSONArray(json);
+        AppRelease latest = null;
+        // Always the highest version of all releases, whatever their order or gaps between them.
         for (int i = 0; i < releases.length(); i++) {
             JSONObject release = releases.optJSONObject(i);
-            if (release == null) continue;
+            if (release == null || release.optBoolean("draft", false)) continue;
             String tag = release.optString("tag_name", "").trim();
             Matcher tagMatcher = VERSION_TAG.matcher(tag);
             if (!tagMatcher.find()) continue;
@@ -301,9 +303,9 @@ public class UpdateUtil {
                 best = out;
                 if (universal) break;
             }
-            if (best != null) return best;
+            if (best != null && (latest == null || isNewer(best.version, latest.version))) latest = best;
         }
-        return null;
+        return latest;
     }
 
     private static String read(HttpURLConnection conn) throws IOException {
