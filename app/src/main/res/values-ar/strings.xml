@@ -2838,4 +2838,5 @@
     <string name="single_pane_move_to">سيتم النقل إلى مجلد اللوحة الأخرى المخفية في عرض اللوحة الواحدة:\n%1$s</string>
     <string name="single_pane_continue">متابعة</string>
     <string name="decompile_ok">حسناً</string>
+    <string name="open_project_first">افتح مجلد مشروع مفكوك أولاً</string>
 </resources>

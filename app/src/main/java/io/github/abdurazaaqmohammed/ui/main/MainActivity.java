@@ -2322,7 +2322,9 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                     .putString(pane1 ? "last_path_1" : "last_path_2", folder.getAbsolutePath()).apply();
         } catch (Exception ignored) {
         }
-        View buildButton = findViewById(R.id.build);
+        // The single compile button follows the visible pane; a hidden second pane must not drive it.
+        boolean ownsBuildButton = pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false);
+        View buildButton = ownsBuildButton ? findViewById(R.id.build) : new View(this);
         boolean xml;
         boolean json = false;
         if(Arrays.binarySearch(files, new File(folder, "AndroidManifest.xml")) >= 0
@@ -2408,7 +2410,11 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                         .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
                         .show();
             });
-        } else buildButton.setVisibility(View.GONE);
+        } else {
+            // Always visible: outside a decompiled project it explains what to do.
+            buildButton.setVisibility(View.VISIBLE);
+            buildButton.setOnClickListener(v1 -> Extensions.showMessage(this, R.string.open_project_first));
+        }
 
         // Build and attach the replacement before publishing its path. If
         // adapter creation fails, the old listing and its path stay together.

@@ -77,7 +77,7 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/build"
                     style="@style/Widget.Material3.Button.TonalButton"
-                    android:visibility="gone"
+                    android:visibility="visible"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
                     android:minWidth="0dp"
