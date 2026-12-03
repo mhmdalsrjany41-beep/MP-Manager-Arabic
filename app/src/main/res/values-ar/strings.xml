@@ -2995,4 +2995,5 @@
     <string name="build_redecompile">تفكيك من جديد</string>
     <string name="open_in_pane">فتح في اللوحة</string>
     <string name="recycle_bin_purge_expired">تنظيف المنتهية الآن</string>
+    <string name="decompile_skipped_corrupt">تم تخطي %1$d من الملفات الموجودة في APK لأن بياناتها المضغوطة تالفة. قد لا يُعاد بناء المشروع مطابقاً للأصل. الملفات المتخطاة:</string>
 </resources>

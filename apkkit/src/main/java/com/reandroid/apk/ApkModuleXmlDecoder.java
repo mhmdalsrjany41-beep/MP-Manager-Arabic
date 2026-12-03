@@ -121,7 +121,16 @@ public class ApkModuleXmlDecoder extends ApkModuleDecoder implements Predicate<E
         File file = toDecodeResFile(mainDirectory, resFile, packageBlock);
         InputSource inputSource = resFile.getInputSource();
         logVerbose(inputSource.getAlias());
-        inputSource.write(file);
+        try{
+            inputSource.write(file);
+        }catch (java.util.zip.ZipException | java.io.EOFException e){
+            if(file.exists()){
+                file.delete();
+            }
+            SKIPPED_CORRUPT_ENTRIES.add(inputSource.getAlias());
+            logMessage("Skipped corrupt entry: " + inputSource.getAlias() + " (" + e.getMessage() + ")");
+            return;
+        }
         if(!keepResPath()){
             addDecodedEntry(entry);
         }

@@ -74,6 +74,7 @@ public abstract class ApkModuleDecoder extends ApkModuleCoder{
 
     public void extractRootFiles(File mainDirectory) throws IOException {
         logMessage("Extracting root files ...");
+        SKIPPED_CORRUPT_ENTRIES.clear();
         File rootDir = new File(mainDirectory, ApkUtil.ROOT_NAME);
         List<InputSource> remaining = new ArrayList<>();
         for(InputSource inputSource:apkModule.getInputSources()){
@@ -233,9 +234,23 @@ public abstract class ApkModuleDecoder extends ApkModuleCoder{
         return getDecodeFilter().isExcluded(path);
     }
 
+    /** Entries whose compressed data is corrupt and were skipped during the last decode. */
+    public static final java.util.List<String> SKIPPED_CORRUPT_ENTRIES =
+            new java.util.concurrent.CopyOnWriteArrayList<>();
+
     private void extractRootFile(File rootDir, InputSource inputSource) throws IOException {
         File file = inputSource.toFile(rootDir);
-        inputSource.write(file);
+        try {
+            inputSource.write(file);
+        } catch (java.util.zip.ZipException | java.io.EOFException e) {
+            // Corrupt or non-standard compressed entry (common in protected APKs).
+            // Skip it instead of failing the whole decompile.
+            if(file.exists()){
+                file.delete();
+            }
+            SKIPPED_CORRUPT_ENTRIES.add(inputSource.getAlias());
+            logMessage("Skipped corrupt entry: " + inputSource.getAlias() + " (" + e.getMessage() + ")");
+        }
     }
 
     void logOrThrow(String message, Throwable exception) throws IOException{

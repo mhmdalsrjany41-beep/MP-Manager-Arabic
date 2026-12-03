@@ -3053,4 +3053,5 @@ Saved in the project folder %2$s.</string>
     <string name="build_redecompile">Decompile again</string>
     <string name="open_in_pane">Open in pane</string>
     <string name="recycle_bin_purge_expired">Purge expired now</string>
+    <string name="decompile_skipped_corrupt">%1$d file(s) in the APK have corrupt compressed data and were skipped. The project may not rebuild exactly like the original. Skipped files:</string>
 </resources>

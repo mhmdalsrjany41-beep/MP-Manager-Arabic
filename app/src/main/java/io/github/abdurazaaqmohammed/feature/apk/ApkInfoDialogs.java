@@ -1336,7 +1336,18 @@ public class ApkInfoDialogs {
                             logger.close();
                             pm.dismiss();
                             AppExecutors.runOnUiIfAlive(context, () -> {
-                                Extensions.showMessage(context, context.getString(R.string.decompiled_to, outputFile.getName()));
+                                java.util.List<String> skipped = new java.util.ArrayList<>(com.reandroid.apk.ApkModuleDecoder.SKIPPED_CORRUPT_ENTRIES);
+                                if (skipped.isEmpty()) {
+                                    Extensions.showMessage(context, context.getString(R.string.decompiled_to, outputFile.getName()));
+                                } else {
+                                    StringBuilder sb = new StringBuilder();
+                                    for (int i = 0; i < skipped.size() && i < 15; i++) sb.append("\n").append(skipped.get(i));
+                                    if (skipped.size() > 15) sb.append("\n…");
+                                    new com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+                                            .setTitle(context.getString(R.string.decompiled_to, outputFile.getName()))
+                                            .setMessage(context.getString(R.string.decompile_skipped_corrupt, skipped.size()) + "\n" + sb)
+                                            .setPositiveButton(R.string.decompile_ok, null).show();
+                                }
                                 context.reloadCurrentFolder();
                                 // Open the project so the compile button is right there.
                                 try { context.loadFolderInPane(outputFile, pane1); } catch (Exception ignored) { }
