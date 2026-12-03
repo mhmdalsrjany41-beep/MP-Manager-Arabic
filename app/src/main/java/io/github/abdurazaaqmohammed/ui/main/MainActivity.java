@@ -2799,6 +2799,14 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     }
 
     /** Main-thread half of a zip listing: state, header, adapter bind. */
+    private void signArchive(File apk, boolean install) {
+        SignWrapper.requireAuth(this, sw ->
+                io.github.abdurazaaqmohammed.util.io.RenameUtil.signArchiveAfterEdit(this, apk, sw, "", true, () -> {
+                    Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
+                    if (install) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
+                }));
+    }
+
     /**
      * The تجميع button while an APK is open in the archive view. Edits made there are written straight
      * into the APK, so there is nothing to compile: what is left is signing (and installing).
@@ -2813,11 +2821,8 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(apk.getName())
                 .setMessage(R.string.arch_build_explain)
-                .setItems(items, (d, which) -> SignWrapper.requireAuth(this, sw ->
-                        io.github.abdurazaaqmohammed.util.io.RenameUtil.signArchiveAfterEdit(this, apk, sw, "", true, () -> {
-                            Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
-                            if (which == 1) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
-                        })))
+                .setPositiveButton(items[0], (d, w) -> signArchive(apk, false))
+                .setNeutralButton(items[1], (d, w) -> signArchive(apk, true))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
