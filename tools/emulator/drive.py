@@ -1,7 +1,7 @@
 import subprocess, re, time, xml.etree.ElementTree as ET
 OUT = 'emu-out'
 n = [0]
-log = open(OUT + '/steps.txt', 'w')
+log = open(OUT + "/steps-" + (__import__("sys").argv[1] if len(__import__("sys").argv)>1 else "en") + ".txt", "w")
 def sh(*a):
     return subprocess.run(['adb'] + list(a), capture_output=True, text=True).stdout
 def dump():
@@ -38,20 +38,20 @@ def tap(sub, wait=3):
         time.sleep(1)
     log.write('NOT FOUND %s\n' % sub); log.flush()
     return False
+LANG = __import__('sys').argv[1] if len(__import__('sys').argv) > 1 else 'en'
+L = {'en': dict(view='View', build='Compile project', sign='Sign APK', dl='Download'),
+     'ar': dict(view='عرض', build='تجميع', sign='توقيع APK', dl='Download')}[LANG]
 shot('start')
-for s in ('Allow', 'السماح', 'OK', 'موافق'):
-    find(dump(), s) and tap(s)
-shot('main')
-tap('Download') or tap('التنزيلات')
+tap(L['dl'])
 shot('download-folder')
 if tap('test.apk'):
     shot('apk-dialog')
-    if tap('عرض'):
+    if tap(L['view'], 6):
         shot('view-opened')
-        tap('تجميع')
+        tap('res', 3)
+        shot('inside-apk')
+        tap(L['build'])
         shot('after-build-tap')
-        for s in ('توقيع APK', 'توقيع'):
-            if tap(s, 20):
-                shot('after-sign')
-                break
+        if tap(L['sign'], 25):
+            shot('after-sign')
 shot('end')
