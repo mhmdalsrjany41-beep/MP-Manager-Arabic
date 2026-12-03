@@ -2764,6 +2764,41 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     }
 
     /** Main-thread half of a zip listing: state, header, adapter bind. */
+    /**
+     * The تجميع button while an APK is open in the archive view. Edits made there are written straight
+     * into the APK, so there is nothing to compile: what is left is signing (and installing).
+     */
+    private void showArchiveBuildDialog(File apk) {
+        boolean isApk = apk != null && apk.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".apk");
+        if (!isApk) {
+            Extensions.showMessage(this, R.string.open_project_first);
+            return;
+        }
+        String[] items = {getString(R.string.arch_sign), getString(R.string.arch_sign_install)};
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(apk.getName())
+                .setMessage(R.string.arch_build_explain)
+                .setItems(items, (d, which) -> SignWrapper.requireAuth(this, sw -> {
+                    ProgressManager pm = new ProgressManager(this, true).show();
+                    AppExecutors.io().execute(() -> {
+                        try {
+                            sw.signApk(apk);
+                            pm.dismiss();
+                            handler.post(() -> {
+                                Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
+                                reloadCurrentFolder();
+                                if (which == 1) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
+                            });
+                        } catch (Exception e) {
+                            pm.dismiss();
+                            new ErrorUtil(MainActivity.this).showError(e);
+                        }
+                    });
+                }))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void bindZipFolder(ZipRead read, File zipFile, String path, boolean pane1, boolean addToHistory) {
         List<ZipEntryInfo> entries = read.entries;
         ZipEntryInfo parent = read.parent;
@@ -2781,6 +2816,14 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                 }
             }
         if (pane1 == (lastPaneSelected == 1)) setCurrentFolder(zipFile.getPath() + "!" + path, entries);
+        // The build button must not keep the listener of the last real folder while an archive is open.
+        if (pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false)) {
+            View zb = findViewById(R.id.build);
+            if (zb != null) {
+                zb.setVisibility(View.VISIBLE);
+                zb.setOnClickListener(v -> showArchiveBuildDialog(zipFile));
+            }
+        }
         RecyclerView pane = findViewById(pane1 ? R.id.listViewPane1 : R.id.listViewPane2);
         if (pane != null) {
             boolean isCurrentPane = pane1 ? lastPaneSelected == 1 : lastPaneSelected == 2;

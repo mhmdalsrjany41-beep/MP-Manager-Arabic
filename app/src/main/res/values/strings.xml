@@ -3040,4 +3040,8 @@ Saved in the project folder %2$s.</string>
     <string name="pt_info_packages">Main code packages (smali files)</string>
     <string name="pt_info_native">Native libraries: %1$d</string>
     <string name="build_unsupported_layout">This folder cannot be rebuilt here: its resources folder has no values/public.xml. It was probably decompiled with another tool (for example Apktool M or MT Manager) or only partly decompiled. Decompile the APK again with this app using the Decompile button, then edit and build.</string>
+    <string name="arch_sign">Sign the APK</string>
+    <string name="arch_sign_install">Sign and install</string>
+    <string name="arch_build_explain">Changes made in the view are saved directly inside this APK, so nothing needs compiling. An edited APK must be signed again before it can be installed.</string>
+    <string name="arch_signed">Signed: %1$s</string>
 </resources>
