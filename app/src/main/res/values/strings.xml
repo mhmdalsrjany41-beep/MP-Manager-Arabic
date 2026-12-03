@@ -3044,4 +3044,6 @@ Saved in the project folder %2$s.</string>
     <string name="arch_sign_install">Sign and install</string>
     <string name="arch_build_explain">Changes made in the view are saved directly inside this APK, so nothing needs compiling. An edited APK must be signed again before it can be installed.</string>
     <string name="arch_signed">Signed: %1$s</string>
+    <string name="build_unsupported_found">This folder was made by another tool and cannot be built here. Found its APK: %1$s. Decompile it again with this app (your edits in this folder will not carry over), then edit and build.</string>
+    <string name="build_redecompile">Decompile again</string>
 </resources>

@@ -2987,4 +2987,6 @@
     <string name="arch_sign_install">توقيع وتثبيت</string>
     <string name="arch_build_explain">التعديلات التي تجريها في وضع العرض تُحفظ مباشرة داخل ملف APK هذا، فلا حاجة للتجميع. يجب توقيع الملف المعدّل من جديد قبل تثبيته.</string>
     <string name="arch_signed">تم التوقيع: %1$s</string>
+    <string name="build_unsupported_found">هذا المجلد من أداة أخرى ولا يمكن تجميعه هنا. وُجد ملف APK الأصلي: %1$s. فككه من جديد بهذا التطبيق (التعديلات الموجودة في هذا المجلد لن تنتقل)، ثم عدّل وجمّع.</string>
+    <string name="build_redecompile">تفكيك من جديد</string>
 </resources>

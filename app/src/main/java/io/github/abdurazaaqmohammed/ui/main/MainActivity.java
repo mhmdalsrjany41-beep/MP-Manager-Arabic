@@ -2327,13 +2327,48 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
         return false;
     }
 
+    /** Looks for the APK an apktool-style folder was made from: apktool.yml name, "_src" sibling, same-name sibling. */
+    private static File findOriginalApk(File folder) {
+        try {
+            File parent = folder.getParentFile();
+            java.util.List<File> c = new java.util.ArrayList<>();
+            File yml = new File(folder, "apktool.yml");
+            if (yml.isFile()) {
+                try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader(yml))) {
+                    String l;
+                    while ((l = r.readLine()) != null) {
+                        if (l.startsWith("apkFileName:")) {
+                            String n = l.substring(12).trim();
+                            if (parent != null) c.add(new File(parent, n));
+                            c.add(new File(folder, n));
+                            c.add(new File(new File(folder, "dist"), n));
+                        }
+                    }
+                }
+            }
+            String nm = folder.getName();
+            if (parent != null) {
+                if (nm.endsWith("_src")) c.add(new File(parent, nm.substring(0, nm.length() - 4) + ".apk"));
+                c.add(new File(parent, nm + ".apk"));
+            }
+            for (File f : c) if (f.isFile()) return f;
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
     /** Shows the build options for a decompiled project folder, then builds it. */
     private void showBuildDialog(File folder, boolean xml, boolean finalJson) {
         if (xml && !hasPublicXml(new File(folder, "resources"), 0)) {
             // Folders from other tools (apktool style res/ or a partial decode) cannot be rebuilt by this engine.
-            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                    .setMessage(R.string.build_unsupported_layout)
-                    .setPositiveButton(R.string.gh_ok, null).show();
+            final File orig = findOriginalApk(folder);
+            com.google.android.material.dialog.MaterialAlertDialogBuilder mb = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setMessage(orig != null ? getString(R.string.build_unsupported_found, orig.getName()) : getString(R.string.build_unsupported_layout))
+                    .setNegativeButton(R.string.gh_ok, null);
+            if (orig != null) mb.setPositiveButton(R.string.build_redecompile, (d, w) ->
+                    new ApkToolsHandler(this, new DialogUtil(this), uiHelper, true, new ApkManifestEditor(this, new DialogUtil(this), uiHelper))
+                            .showDecompileOptionsDialog(orig, orig.getName()));
+            mb.show();
             return;
         }
                 BuildOptions bo = new BuildOptions();
