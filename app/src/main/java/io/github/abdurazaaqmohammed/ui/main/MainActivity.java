@@ -2317,11 +2317,11 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
      */
     /** True when a resources folder holds values/public.xml, as written by this app's decompiler. */
     private static boolean hasPublicXml(File dir, int depth) {
-        if (dir == null || !dir.isDirectory() || depth > 5) return false;
+        if (dir == null || !dir.isDirectory() || depth > 4) return false;
+        if (dir.getName().equals("values")) return new File(dir, "public.xml").isFile();
         File[] fs = dir.listFiles();
         if (fs == null) return false;
         for (File f : fs) {
-            if (f.isFile() && f.getName().equals("public.xml") && dir.getName().equals("values")) return true;
             if (f.isDirectory() && hasPublicXml(f, depth + 1)) return true;
         }
         return false;
@@ -2336,9 +2336,11 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
             if (yml.isFile()) {
                 try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader(yml))) {
                     String l;
-                    while ((l = r.readLine()) != null) {
+                    int lines = 0;
+                    while ((l = r.readLine()) != null && ++lines < 200) {
                         if (l.startsWith("apkFileName:")) {
-                            String n = l.substring(12).trim();
+                            String n = new File(l.substring(12).trim().replace("\"", "").replace("'", "")).getName();
+                            if (n.isEmpty()) continue;
                             if (parent != null) c.add(new File(parent, n));
                             c.add(new File(folder, n));
                             c.add(new File(new File(folder, "dist"), n));
@@ -2799,9 +2801,22 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     }
 
     /** Main-thread half of a zip listing: state, header, adapter bind. */
+    private String archiveViewPath = "";
+    private boolean archiveViewPane1 = true;
+
     private void signArchive(File apk, boolean install) {
+        final String viewPath = archiveViewPath;
+        final boolean vp1 = archiveViewPane1;
+        final File bak = new File(apk.getPath() + ".bak");
+        try {
+            java.nio.file.Files.copy(apk.toPath(), bak.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (Exception e) {
+            new ErrorUtil(this).showError(e);
+            return;
+        }
         SignWrapper.requireAuth(this, sw ->
-                io.github.abdurazaaqmohammed.util.io.RenameUtil.signArchiveAfterEdit(this, apk, sw, "", true, () -> {
+                io.github.abdurazaaqmohammed.util.io.RenameUtil.signArchiveAfterEdit(this, apk, sw, viewPath, vp1, () -> {
+                    bak.delete();
                     Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
                     if (install) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
                 }));
@@ -2845,6 +2860,8 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
             }
         if (pane1 == (lastPaneSelected == 1)) setCurrentFolder(zipFile.getPath() + "!" + path, entries);
         // The build button must not keep the listener of the last real folder while an archive is open.
+        archiveViewPath = path == null ? "" : path;
+        archiveViewPane1 = pane1;
         if (pane1 == (lastPaneSelected == 1)) {
             View zb = findViewById(R.id.build);
             if (zb != null) {
