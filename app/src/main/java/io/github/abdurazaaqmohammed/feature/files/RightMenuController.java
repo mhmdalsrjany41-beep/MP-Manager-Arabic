@@ -129,6 +129,15 @@ public class RightMenuController {
                 case RightMenuOrder.COMPILE_PROJECT:
                     addRightDrawerItem(container, R.drawable.gavel_24px, activity.getString(R.string.compile_project), v -> executeAction(id));
                     break;
+                case RightMenuOrder.REPLACE_IN_FILES:
+                    addRightDrawerItem(container, R.drawable.baseline_search_24, activity.getString(R.string.pt_menu_replace), v -> executeAction(id));
+                    break;
+                case RightMenuOrder.PROJECT_HISTORY:
+                    addRightDrawerItem(container, R.drawable.baseline_info_24, activity.getString(R.string.pt_menu_history), v -> executeAction(id));
+                    break;
+                case RightMenuOrder.PROJECT_INFO:
+                    addRightDrawerItem(container, R.drawable.baseline_info_24, activity.getString(R.string.pt_menu_info), v -> executeAction(id));
+                    break;
                 case RightMenuOrder.DUAL_PANE:
                     addRightDrawerCheckbox(container, R.drawable.baseline_swap_horiz_24,
                             activity.getString(R.string.dual_pane),
@@ -255,6 +264,15 @@ public class RightMenuController {
                 activity.applyPaneMode();
                 return true;
             }
+            case RightMenuOrder.REPLACE_IN_FILES:
+                ProjectTools.replaceInFiles(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.PROJECT_HISTORY:
+                ProjectTools.showHistory(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
+            case RightMenuOrder.PROJECT_INFO:
+                ProjectTools.showProjectInfo(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
+                return true;
             case RightMenuOrder.DUPLICATES:
                 FolderInsights.findDuplicates(activity, activity.lastPaneSelected == 1 ? activity.pane1Folder : activity.pane2Folder);
                 return true;

@@ -32,6 +32,9 @@ public final class RightMenuOrder {
     public static final String DUPLICATES = "duplicates";
     public static final String LARGEST = "largest_files";
     public static final String RECENT = "recent_files";
+    public static final String REPLACE_IN_FILES = "replace_in_files";
+    public static final String PROJECT_HISTORY = "project_history";
+    public static final String PROJECT_INFO = "project_info";
     public static final String DUAL_PANE = "dual_pane";
     public static final String COMPILE_PROJECT = "compile_project";
     public static final String PREFERENCES = "preferences";
@@ -49,6 +52,9 @@ public final class RightMenuOrder {
             SORT,
             COMPARE_FOLDERS,
             COMPILE_PROJECT,
+            REPLACE_IN_FILES,
+            PROJECT_HISTORY,
+            PROJECT_INFO,
             DUAL_PANE,
             DUPLICATES,
             LARGEST,
@@ -137,6 +143,9 @@ public final class RightMenuOrder {
             case LARGEST: return context.getString(R.string.largest_title);
             case RECENT: return context.getString(R.string.recent_title);
             case COMPILE_PROJECT: return context.getString(R.string.compile_project);
+            case REPLACE_IN_FILES: return context.getString(R.string.pt_menu_replace);
+            case PROJECT_HISTORY: return context.getString(R.string.pt_menu_history);
+            case PROJECT_INFO: return context.getString(R.string.pt_menu_info);
             case DUAL_PANE: return context.getString(R.string.dual_pane);
             case PREFERENCES: return context.getString(R.string.preferences);
             case EXIT: return context.getString(R.string.exit);
@@ -167,6 +176,9 @@ public final class RightMenuOrder {
             case LARGEST: return R.drawable.folder_24px;
             case RECENT: return R.drawable.baseline_info_24;
             case COMPILE_PROJECT: return R.drawable.gavel_24px;
+            case REPLACE_IN_FILES: return R.drawable.baseline_search_24;
+            case PROJECT_HISTORY: return R.drawable.baseline_info_24;
+            case PROJECT_INFO: return R.drawable.baseline_info_24;
             case DUAL_PANE: return R.drawable.baseline_swap_horiz_24;
             case PREFERENCES: return R.drawable.baseline_settings_24;
             case EXIT: return R.drawable.baseline_exit_to_app_24;
