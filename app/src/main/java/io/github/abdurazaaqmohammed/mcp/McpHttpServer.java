@@ -157,7 +157,7 @@ public class McpHttpServer {
             String lowerPath = request.path.toLowerCase(Locale.ROOT);
             if (authToken != null && !authToken.isEmpty()) {
                 String auth = request.headers.get("authorization");
-                if (auth == null || !auth.replace("Bearer ", "").replace("bearer ", "").trim().equals(authToken)) {
+                if (auth == null || !java.security.MessageDigest.isEqual(auth.replace("Bearer ", "").replace("bearer ", "").trim().getBytes(java.nio.charset.StandardCharsets.UTF_8), authToken.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
                     writeSimple(socket, 401, "text/plain", "Unauthorized");
                     return;
                 }

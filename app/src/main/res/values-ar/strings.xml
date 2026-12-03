@@ -186,6 +186,7 @@
     <string name="only_for_this_folder">لهذا المجلد فقط</string>
     <string name="ftp_server_started">بدأ خادم FTP على المنفذ %1$d</string>
     <string name="failed_to_start_ftp_server">فشل بدء خادم FTP: %1$s</string>
+    <string name="ftp_credentials_required">أدخل اسم مستخدم وكلمة مرور قبل تشغيل خادم FTP</string>
     <string name="ftp_server_stopped">توقف خادم FTP</string>
     <string name="connected_to_ftp">تم الاتصال بـ FTP</string>
     <string name="ftp_connect_failed">فشل الاتصال بـ FTP: %1$s</string>

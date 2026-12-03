@@ -237,6 +237,10 @@ public class UpdateUtil {
                 dlg[0].dismiss();
                 try {
                     java.io.File f = new java.io.File(Uri.parse(uri).getPath());
+                    if (!sameSigner(context, f)) {
+                        downloadFailed(context, link, filename);
+                        return;
+                    }
                     io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(context, f);
                 } catch (Exception e) {
                     downloadFailed(context, link, filename);
@@ -258,6 +262,24 @@ public class UpdateUtil {
             MAIN_HANDLER.postDelayed(poll[0], 300);
         };
         MAIN_HANDLER.postDelayed(poll[0], 300);
+    }
+
+    /** The downloaded update must be signed with the same certificate as the running app. */
+    @SuppressWarnings("deprecation")
+    private static boolean sameSigner(AppCompatActivity context, java.io.File apk) {
+        try {
+            android.content.pm.PackageManager pm = context.getPackageManager();
+            android.content.pm.PackageInfo cur = pm.getPackageInfo(context.getPackageName(), android.content.pm.PackageManager.GET_SIGNATURES);
+            android.content.pm.PackageInfo dl = pm.getPackageArchiveInfo(apk.getPath(), android.content.pm.PackageManager.GET_SIGNATURES);
+            if (cur == null || dl == null || cur.signatures == null || dl.signatures == null
+                    || cur.signatures.length == 0 || dl.signatures.length == 0) return false;
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] a = md.digest(cur.signatures[0].toByteArray());
+            byte[] b = md.digest(dl.signatures[0].toByteArray());
+            return java.security.MessageDigest.isEqual(a, b);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static void downloadFailed(AppCompatActivity context, String link, String filename) {

@@ -88,3 +88,4 @@ Changes:
 - دمج 18 تعديلاً من الأصل (إصلاح انهيار محرر ARSC، تجمد المحرر مع الأسطر الطويلة، دعم مفاتيح SFTP، ذاكرة مؤقتة وتهيئة غير متزامنة، أزرار وحوارات Material 3، تحسينات البناء) مع الإبقاء على الترجمة وتعديلاتنا.
 - مراجعة الترجمة: ترجمة الكلمات الناقصة، توحيد "اللوحة"، "جارٍ"، Shizuku، والفاصلة العربية.
 - v1.7.8: التفكيك يتخطى الملفات ذات البيانات المضغوطة التالفة ويعرض تحذيراً بالعربية بدل الفشل، وزر التجميع لم يعد يضغط مسار المجلد.
+- Security hardening (1.7.8): MCP server asks for the access token by default, the token check is constant-time, FTP server refuses an empty username or password, updates are installed only when signed with the same certificate as the running app, and the GitHub token is stored encrypted with the Android Keystore. app/release.keystore is the upstream author's public file and is not the key used to sign these releases.

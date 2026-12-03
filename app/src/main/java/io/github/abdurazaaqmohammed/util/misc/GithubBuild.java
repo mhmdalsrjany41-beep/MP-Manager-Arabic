@@ -46,15 +46,51 @@ public final class GithubBuild {
     private static final String API = "https://api.github.com";
     private static final long MAX_ZIP = 25L * 1024 * 1024;
 
+    private static final String ENC = "enc1:";
+    private static final String ALIAS = "github_token_key";
+
     private GithubBuild() {}
 
+    private static javax.crypto.SecretKey aesKey() throws Exception {
+        java.security.KeyStore ks = java.security.KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        if (ks.containsAlias(ALIAS)) return (javax.crypto.SecretKey) ks.getKey(ALIAS, null);
+        javax.crypto.KeyGenerator g = javax.crypto.KeyGenerator.getInstance(android.security.keystore.KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+        g.init(new android.security.keystore.KeyGenParameterSpec.Builder(ALIAS, android.security.keystore.KeyProperties.PURPOSE_ENCRYPT | android.security.keystore.KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE).build());
+        return g.generateKey();
+    }
+
+    private static String encrypt(String plain) throws Exception {
+        javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(javax.crypto.Cipher.ENCRYPT_MODE, aesKey());
+        byte[] out = c.doFinal(plain.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return android.util.Base64.encodeToString(c.getIV(), android.util.Base64.NO_WRAP) + ":" + android.util.Base64.encodeToString(out, android.util.Base64.NO_WRAP);
+    }
+
+    private static String decrypt(String data) throws Exception {
+        String[] p = data.split(":", -1);
+        javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(javax.crypto.Cipher.DECRYPT_MODE, aesKey(), new javax.crypto.spec.GCMParameterSpec(128, android.util.Base64.decode(p[0], android.util.Base64.NO_WRAP)));
+        return new String(c.doFinal(android.util.Base64.decode(p[1], android.util.Base64.NO_WRAP)), java.nio.charset.StandardCharsets.UTF_8);
+    }
+
     public static String getToken(Context c) {
-        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "");
+        String v = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, "");
+        if (v.startsWith(ENC)) {
+            try { return decrypt(v.substring(ENC.length())); } catch (Exception e) { return ""; }
+        }
+        return v;
     }
 
     public static void setToken(Context c, String token) {
         SharedPreferences.Editor e = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit();
-        if (token == null || token.trim().isEmpty()) e.remove(KEY); else e.putString(KEY, token.trim());
+        if (token == null || token.trim().isEmpty()) e.remove(KEY); else {
+            String t = token.trim();
+            try { t = ENC + encrypt(t); } catch (Exception ignored) { }
+            e.putString(KEY, t);
+        }
         e.apply();
     }
 

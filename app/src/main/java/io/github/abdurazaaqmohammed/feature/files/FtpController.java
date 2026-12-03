@@ -198,6 +198,15 @@ public class FtpController {
             } else {
                 String user = userInput.getText().toString();
                 String pass = passInput.getText().toString();
+                if (user.trim().isEmpty() || pass.isEmpty()) {
+                    Extensions.showMessage(activity, activity.rss.getString(R.string.ftp_credentials_required));
+                    portInput.setEnabled(true);
+                    userInput.setEnabled(true);
+                    passInput.setEnabled(true);
+                    pl.setEnabled(true);
+                    tv.setText(activity.rss.getString(R.string.start));
+                    return;
+                }
                 int securityType = getSecurityTypeIndex(securityInput.getText().toString());
 
                 try {

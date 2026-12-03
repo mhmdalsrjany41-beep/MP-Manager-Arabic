@@ -46,7 +46,7 @@ public final class McpPrefs {
     }
 
     public static boolean authEnabled(Context context) {
-        return prefs(context).getBoolean("mcp_auth_enabled", false);
+        return prefs(context).getBoolean("mcp_auth_enabled", true);
     }
 
     public static void setAuthEnabled(Context context, boolean enabled) {
