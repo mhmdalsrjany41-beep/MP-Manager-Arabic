@@ -126,6 +126,9 @@ public class RightMenuController {
                         addRightDrawerItem(container, R.drawable.ic_arrow_up_mt, activity.getString(R.string.minimized_processes), v -> executeAction(id));
                     }
                     break;
+                case RightMenuOrder.COMPILE_PROJECT:
+                    addRightDrawerItem(container, R.drawable.gavel_24px, activity.getString(R.string.compile_project), v -> executeAction(id));
+                    break;
                 case RightMenuOrder.DUAL_PANE:
                     addRightDrawerCheckbox(container, R.drawable.baseline_swap_horiz_24,
                             activity.getString(R.string.dual_pane),
@@ -241,6 +244,11 @@ public class RightMenuController {
             case RightMenuOrder.COMPARE_FOLDERS:
                 activity.performFolderCompare();
                 return true;
+            case RightMenuOrder.COMPILE_PROJECT: {
+                View b = activity.findViewById(R.id.build);
+                if (b != null) b.performClick();
+                return true;
+            }
             case RightMenuOrder.DUAL_PANE: {
                 boolean on = !prefs.getBoolean("dual_pane", false);
                 prefs.edit().putBoolean("dual_pane", on).apply();
