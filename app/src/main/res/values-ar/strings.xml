@@ -2925,4 +2925,8 @@
     <string name="gh_err_401">الرمز غير صالح أو منتهي الصلاحية.</string>
     <string name="gh_err_403">رفض GitHub الطلب (%1$d). تحقق من صلاحيات الرمز: repo وworkflow.</string>
     <string name="l10n_models_loaded">تم تحميل %1$d نموذجاً</string>
+    <string name="gh_step_sign">جارٍ توقيع ملف APK…</string>
+    <string name="gh_signed_note">تم التوقيع بمفتاح التوقيع الخاص بك (v1 وv2 وv3 مع zipalign). تبقى النسخ قابلة للتحديث ما دمت تستخدم المفتاح نفسه.</string>
+    <string name="gh_sign_failed">فشل التوقيع (%1$s). يحتفظ الملف بتوقيع GitHub التجريبي وقد لا يحدّث نسخة أقدم.</string>
+    <string name="gh_not_signed">تم تخطي التوقيع. يحتفظ الملف بتوقيع GitHub التجريبي وقد لا يحدّث نسخة أقدم.</string>
 </resources>

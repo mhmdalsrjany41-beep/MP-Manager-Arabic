@@ -1,6 +1,8 @@
 package io.github.abdurazaaqmohammed.util.misc;
 
 import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
+import io.github.abdurazaaqmohammed.feature.apk.SignWrapper;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Base64;
@@ -85,7 +87,7 @@ public final class GithubBuild {
 
     private static class Cancelled extends RuntimeException {}
 
-    public static void start(Activity act, File project) {
+    public static void start(AppCompatActivity act, File project) {
         final String token = getToken(act);
         if (token.isEmpty()) {
             new MaterialAlertDialogBuilder(act).setMessage(R.string.gh_no_token)
@@ -100,7 +102,7 @@ public final class GithubBuild {
                 .show();
     }
 
-    private static void run(Activity act, File project, String token) {
+    private static void run(AppCompatActivity act, File project, String token) {
         final boolean[] cancel = {false};
         AlertDialog dlg = new MaterialAlertDialogBuilder(act)
                 .setTitle(R.string.gh_build_title)
@@ -195,7 +197,18 @@ public final class GithubBuild {
                 }
                 artZip.delete();
                 if (apks.isEmpty()) throw new IOException(act.getString(R.string.gh_no_apk));
-                done(act, dlg, act.getString(R.string.gh_success, apks.get(0).getName(), project.getName()), apks.get(0));
+                final String okMsg = act.getString(R.string.gh_success, apks.get(0).getName(), project.getName());
+                status(act, dlg, R.string.gh_step_sign, null);
+                // Re-sign with the user's own key so the signature stays the same across builds.
+                act.runOnUiThread(() -> SignWrapper.requireAuth(act, sw -> new Thread(() -> {
+                    try {
+                        for (File f : apks) sw.signApk(f);
+                        done(act, dlg, okMsg + "\n" + act.getString(R.string.gh_signed_note), apks.get(0));
+                    } catch (Exception e) {
+                        done(act, dlg, okMsg + "\n" + act.getString(R.string.gh_sign_failed, String.valueOf(e.getMessage())), apks.get(0));
+                    }
+                }, "gh-sign").start(), () ->
+                        done(act, dlg, okMsg + "\n" + act.getString(R.string.gh_not_signed), apks.get(0))));
             } catch (Cancelled c) {
                 act.runOnUiThread(() -> { dlg.dismiss(); io.github.codehasan.colorpicker.extensions.Extensions.showMessage(act, act.getString(R.string.gh_cancelled)); });
             } catch (Exception e) {
