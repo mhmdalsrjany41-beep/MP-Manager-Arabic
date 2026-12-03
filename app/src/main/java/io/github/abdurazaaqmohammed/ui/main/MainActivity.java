@@ -2778,23 +2778,11 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
         new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle(apk.getName())
                 .setMessage(R.string.arch_build_explain)
-                .setItems(items, (d, which) -> SignWrapper.requireAuth(this, sw -> {
-                    ProgressManager pm = new ProgressManager(this, true).show();
-                    AppExecutors.io().execute(() -> {
-                        try {
-                            sw.signApk(apk);
-                            pm.dismiss();
-                            handler.post(() -> {
-                                Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
-                                reloadCurrentFolder();
-                                if (which == 1) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
-                            });
-                        } catch (Exception e) {
-                            pm.dismiss();
-                            new ErrorUtil(MainActivity.this).showError(e);
-                        }
-                    });
-                }))
+                .setItems(items, (d, which) -> SignWrapper.requireAuth(this, sw ->
+                        io.github.abdurazaaqmohammed.util.io.RenameUtil.signArchiveAfterEdit(this, apk, sw, "", true, () -> {
+                            Extensions.showMessage(MainActivity.this, getString(R.string.arch_signed, apk.getName()));
+                            if (which == 1) io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(MainActivity.this, apk);
+                        })))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -2817,7 +2805,7 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
             }
         if (pane1 == (lastPaneSelected == 1)) setCurrentFolder(zipFile.getPath() + "!" + path, entries);
         // The build button must not keep the listener of the last real folder while an archive is open.
-        if (pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false)) {
+        if (pane1 == (lastPaneSelected == 1)) {
             View zb = findViewById(R.id.build);
             if (zb != null) {
                 zb.setVisibility(View.VISIBLE);
