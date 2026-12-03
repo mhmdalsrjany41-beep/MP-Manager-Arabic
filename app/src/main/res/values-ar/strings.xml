@@ -197,6 +197,7 @@
         <item>@string/ftp_security_none</item>
         <item>@string/ftp_security_ftps_explicit</item>
         <item>@string/ftp_security_ftps_implicit</item>
+        <item>@string/ftp_security_sftp</item>
     </string-array>
     <string name="screen_capture_permission_needed_for_color_picker">مطلوب إذن التقاط الشاشة لأداة اختيار الألوان</string>
     <string name="tg">نقاش على تليجرام</string>
