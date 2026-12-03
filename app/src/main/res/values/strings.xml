@@ -1130,6 +1130,8 @@ Layout Inspector
     <string name="translation_jump_hint">String number (1..%1$d)</string>
     <string name="translation_string_n">String %1$d</string>
     <string name="translation_hint">Translation</string>
+    <string name="app">App</string>
+    <string name="translation_choose_app">Choose translation app</string>
     <string name="translation_select_app">Select a translation app first (long-press the list in the smali editor)</string>
     <string name="translation_nothing_to_save">No translations to save</string>
     <string name="translation_not_loaded">Dex files are not loaded yet</string>
@@ -1744,6 +1746,9 @@ Strings are sent to the external service you configured.</string>
     <string name="batch_import">Batch import</string>
     <string name="export_strings">Export strings</string>
     <string name="export_for_translation">Export for translation</string>
+    <string name="export_format">Select export format</string>
+    <string name="output_directory">Output directory</string>
+    <string name="browse">Browse</string>
     <string name="no_apk_for_translation">Translation export needs an APK; open the file from inside an APK</string>
     <string name="cannot_create_directory">Cannot create output directory</string>
     <string name="x_strings_found">%1$d strings found</string>
@@ -3046,4 +3051,6 @@ Saved in the project folder %2$s.</string>
     <string name="arch_signed">Signed: %1$s</string>
     <string name="build_unsupported_found">This folder was made by another tool and cannot be built here. Found its APK: %1$s. Decompile it again with this app (your edits in this folder will not carry over), then edit and build.</string>
     <string name="build_redecompile">Decompile again</string>
+    <string name="open_in_pane">Open in pane</string>
+    <string name="recycle_bin_purge_expired">Purge expired now</string>
 </resources>

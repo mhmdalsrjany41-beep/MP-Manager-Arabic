@@ -81,4 +81,15 @@
 <string name="sftp_server_notification_stop">إيقاف</string>
 <string name="sftp_server_started">تم تشغيل خادم SFTP على المنفذ %1$d</string>
 <string name="sftp_server_stopped_toast">تم إيقاف خادم SFTP</string>
+    <string name="network_sftp_auth">طريقة تسجيل الدخول</string>
+    <string name="network_sftp_choose_key">اختيار ملف المفتاح الخاص</string>
+    <string name="network_sftp_key_none">لم يتم اختيار مفتاح خاص</string>
+    <string name="network_sftp_key_selected">المفتاح الخاص: %1$s</string>
+    <string name="network_sftp_key_passphrase">عبارة مرور المفتاح (اختيارية)</string>
+    <string name="network_sftp_key_required">اختر ملف المفتاح الخاص لتسجيل الدخول</string>
+    <string name="network_sftp_key_imported">تم استيراد المفتاح الخاص: %1$s</string>
+    <string name="network_sftp_key_import_too_large">ملف المفتاح الخاص كبير جداً (الحد الأقصى 1 ميغابايت)</string>
+    <string name="network_sftp_key_import_failed">تعذّرت قراءة ملف المفتاح الخاص</string>
+    <string name="app">التطبيق</string>
+    <string name="translation_choose_app">اختر تطبيق الترجمة</string>
 </resources>

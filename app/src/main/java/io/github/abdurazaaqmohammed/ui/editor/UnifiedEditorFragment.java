@@ -267,6 +267,8 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
     private String currentCharset = "UTF-8";
     private boolean saved = true;
     private boolean axml = false;
+    /** ARSC resource editor uses a dedicated MT Manager-style highlighter, not generic XML. */
+    private boolean arscResourceSyntax = false;
 
     private boolean matchCase = false, regex = false, wholeWord = false, replaceMode = false;
     private String lastSearchQuery;
@@ -807,7 +809,7 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
         editor.setLineNumberEnabled(resolveShowLineNumbers(editorPrefs));
         editor.setLineSpacing(2.0f, 1.1f);
         editor.setLineNumberMarginLeft(2f);
-        editor.setWordwrap(!largeFileMode && editorPrefs.getBoolean("wrap_text", false));
+        applyWordWrapPreference();
         if (loadTypeface) {
             Typeface typeface = savedFont.equals("normal") ? Typeface.DEFAULT : Typeface.MONOSPACE;
             editor.setTypefaceText(typeface);
@@ -937,6 +939,7 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
             editor.setColorScheme(ecs); // fresh per-call instance: safe to theme
         }
         applyPackEditorColors();
+        if (arscResourceSyntax) ArscResourceLanguage.applyColors(editor.getColorScheme());
         recordAppliedThemeSignature();
     }
 
@@ -1106,11 +1109,18 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
         editor.setLineNumberEnabled(resolveShowLineNumbers(editorPrefs));
         
         // Apply unified editor preferences (line spacing, indent guides, current line highlight,
-        // pinned line numbers, word wrap with anti-word-break, blank symbols, invisible chars, auto-indent/brackets)
-        EditorHelper.applyCommonEditorPreferences(editor, editorPrefs);
-        if (largeFileMode) {
-            editor.setWordwrap(false);
+        // pinned line numbers, blank symbols, invisible chars, auto-indent/brackets);
+        // handle word wrap once via applyWordWrapPreference() so large buffers never churn layouts.
+        boolean currentPrefWrap = EditorHelper.isWordWrapEnabled(editorPrefs);
+        if (lastObservedPrefWordWrap != null && lastObservedPrefWordWrap != currentPrefWrap) {
+            sessionWordWrapOverride = null;
         }
+        lastObservedPrefWordWrap = currentPrefWrap;
+        EditorHelper.applyCommonEditorPreferences(editor, editorPrefs, false);
+        applyWordWrapPreference();
+        // updateEditorUI() applies auto syntax and then preferences; the scheme
+        // can be replaced again by theme/pack code, so re-register ARSC colors last.
+        if (arscResourceSyntax) ArscResourceLanguage.applyColors(editor.getColorScheme());
     }
 
     private static void syncLanguageTabSize(Language lang, int tabSize) {
@@ -1149,9 +1159,11 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
     public void setText(CharSequence text) {
         if (editor != null) {
             isInitializing = true;
+            sessionWordWrapOverride = null;
             try {
                 // The vendored Sora overload's boolean means reuse Content, not copy.
                 editor.setText(text, text instanceof Content, null);
+                applyWordWrapPreference();
             } finally {
                 isInitializing = false;
             }
@@ -1160,19 +1172,60 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
         }
     }
 
+    private static final int AUTO_WORD_WRAP_MAX_CHARS = 4 * 1024 * 1024;
     private boolean largeFileMode;
+    private boolean hasUltraLongLine;
+    @Nullable
+    private Boolean sessionWordWrapOverride;
+    @Nullable
+    private Boolean lastObservedPrefWordWrap;
+
+    private boolean resolveEffectiveWordWrap() {
+        int docLen = editor != null && editor.getText() != null ? editor.getText().length() : 0;
+        if (sessionWordWrapOverride != null) {
+            return sessionWordWrapOverride;
+        }
+        if (hasUltraLongLine && docLen <= AUTO_WORD_WRAP_MAX_CHARS) {
+            return true;
+        }
+        if (largeFileMode && docLen > AUTO_WORD_WRAP_MAX_CHARS) {
+            return false;
+        }
+        return EditorHelper.isWordWrapEnabled(editorPrefs);
+    }
+
+    private void applyWordWrapPreference() {
+        if (editor == null) return;
+        boolean antiWordBreak = editorPrefs == null
+                || editorPrefs.getBoolean("pref_wrap_without_splitting_words", true);
+        boolean wrap = resolveEffectiveWordWrap();
+        if (editor.isWordwrap() != wrap || (wrap && editor.isAntiWordBreaking() != antiWordBreak)) {
+            editor.setWordwrap(wrap, antiWordBreak, true);
+        }
+    }
 
     /** Keep expensive grammars, whole-document wrapping and IME extraction off large buffers. */
     public void setLargeFileMode(boolean large) {
-        if (editor == null) { largeFileMode = large; return; }
-        boolean changed = largeFileMode != large;
+        setLargeFileMode(large, false);
+    }
+
+    /** Variant that tracks ultra-long single lines so fast chunked word-wrap can keep scrolling smooth. */
+    public void setLargeFileMode(boolean large, boolean longLine) {
+        if (editor == null) {
+            largeFileMode = large;
+            hasUltraLongLine = longLine;
+            return;
+        }
+        boolean changed = largeFileMode != large || hasUltraLongLine != longLine;
         largeFileMode = large;
+        hasUltraLongLine = longLine;
         editor.getProps().disableTextExtracting = large;
         editor.getProps().maxIPCTextLength = large ? 4096 : 32768;
         editor.getProps().maxAccessibilityTextLength = large ? 4096 : 100000;
-        editor.getProps().cacheRenderNodeForLongLines = true;
+        editor.getProps().cacheRenderNodeForLongLines = !longLine;
+        editor.setHardwareAcceleratedDrawAllowed(!longLine);
         editor.getText().setMaxUndoStackSize(large ? 50 : Content.DEFAULT_MAX_UNDO_STACK_SIZE);
-        if (large) editor.setWordwrap(false);
+        applyWordWrapPreference();
         if (changed) applyAutoSyntax();
     }
 
@@ -1770,8 +1823,7 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
         menu.add(0, FILE_MENU_WORD_WRAP, 0, R.string.word_wrap)
                 .setIcon(R.drawable.wrap_text_24px)
                 .setCheckable(true)
-                .setChecked(editor.isWordwrap())
-                .setEnabled(!largeFileMode);
+                .setChecked(editor.isWordwrap());
         menu.add(0, FILE_MENU_READ_ONLY, 0,
                 largeFileMode && !editor.isEditable() ? R.string.editor_enable_editing : R.string.read_only)
                 .setIcon(R.drawable.edit_off_24px)
@@ -1805,12 +1857,18 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
                     editor.setSelection(c2.getLeftLine(), editor.getText().getColumnCount(c2.getLeftLine()));
                 }
                 case FILE_MENU_WORD_WRAP -> {
+                    boolean antiWordBreak = editorPrefs == null
+                            || editorPrefs.getBoolean("pref_wrap_without_splitting_words", true);
                     boolean ww = !editor.isWordwrap();
-                    editor.setWordwrap(ww);
-                    requireContext().getSharedPreferences("editor_prefs", Context.MODE_PRIVATE).edit()
+                    sessionWordWrapOverride = ww;
+                    lastObservedPrefWordWrap = ww;
+                    editor.setWordwrap(ww, antiWordBreak, true);
+                    SharedPreferences prefs = requireContext().getSharedPreferences("editor_prefs", Context.MODE_PRIVATE);
+                    prefs.edit()
                             .putBoolean("wrap_text", ww)
                             .putBoolean("pref_word_wrap", ww)
                             .apply();
+                    editorPrefs = prefs;
                 }
                 case FILE_MENU_READ_ONLY -> {
                     if (largeFileMode && !editor.isEditable()) {
@@ -2297,12 +2355,22 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
         if (editor != null) applyAutoSyntax();
     }
 
+    /**
+     * Enables the dedicated highlighting for the ARSC resource editor. Only
+     * ArscTextActivity calls this; ordinary XML files keep their normal syntax.
+     */
+    public void setArscResourceSyntax(boolean enabled) {
+        this.arscResourceSyntax = enabled;
+        if (editor != null) applyAutoSyntax();
+    }
+
     /** Re-detects and applies highlighting from the current file name / axml flag. */
     public void applyAutoSyntax() {
         if (isSmali) return;
+        if (arscResourceSyntax) { applyArscResourceSyntax(); return; }
         String autoScope = resolveAutoScope();
         if (largeFileMode) {
-            if ("source.json".equals(autoScope) || "text.xml".equals(autoScope)) {
+            if (!hasUltraLongLine && ("source.json".equals(autoScope) || "text.xml".equals(autoScope))) {
                 applySyntax(autoScope);
             } else {
                 applySyntax(null);
@@ -2310,6 +2378,14 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
             return;
         }
         applySyntax(autoScope);
+    }
+
+    private void applyArscResourceSyntax() {
+        if (editor == null) return;
+        ArscResourceLanguage language = new ArscResourceLanguage(editor);
+        editor.setEditorLanguage(language);
+        syntaxPolicy.recordExternalApplied("arsc-resource", language);
+        applySchemePreference();
     }
 
     @Nullable
@@ -2580,10 +2656,13 @@ public class UnifiedEditorFragment extends Fragment implements SmaliMethodFieldL
                 .setPositiveButton(R.string.go, (dialog, which) -> {
                     CharSequence val = input.getText();
                     if (!TextUtils.isEmpty(val)) {
-                        int line = Integer.parseInt(val.toString()) - 1;
-                        if (line >= 0 && line < editor.getLineCount()) {
-                            recordPosition(editor.getCursor().getLeftLine(), editor.getCursor().getLeftColumn());
-                            editor.setSelection(line, 0);
+                        try {
+                            int line = Integer.parseInt(val.toString().trim()) - 1;
+                            if (line >= 0 && line < editor.getLineCount()) {
+                                recordPosition(editor.getCursor().getLeftLine(), editor.getCursor().getLeftColumn());
+                                editor.setSelection(line, 0);
+                            }
+                        } catch (NumberFormatException ignored) {
                         }
                     }
                 })

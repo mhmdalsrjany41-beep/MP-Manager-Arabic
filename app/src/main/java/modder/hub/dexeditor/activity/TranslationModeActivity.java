@@ -1,8 +1,10 @@
 package modder.hub.dexeditor.activity;
 
 import android.content.Context;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -24,6 +26,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
+import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.lifecycle.ViewModel;
@@ -31,6 +35,7 @@ import androidx.lifecycle.ViewModel;
 import com.android.tools.smali.dexlib2.iface.ClassDef;
 import com.android.tools.smali.smali2.Smali;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
@@ -55,7 +60,9 @@ import java.util.regex.Pattern;
 
 import io.github.abdurazaaqmohammed.MPManager.R;
 import io.github.abdurazaaqmohammed.feature.translation.JsonTranslationEngine;
+import io.github.abdurazaaqmohammed.ui.UiFields;
 import io.github.abdurazaaqmohammed.ui.common.base.BaseActivity;
+import io.github.abdurazaaqmohammed.ui.common.util.DialogUtil;
 import io.github.abdurazaaqmohammed.ui.editor.DexEditorSession;
 import io.github.abdurazaaqmohammed.util.io.ProgressManager;
 import io.github.abdurazaaqmohammed.data.prefs.SearchHistoryHelper;
@@ -437,23 +444,60 @@ public class TranslationModeActivity extends BaseActivity {
         container.addView(originalView);
         container.addView(wrap(translationInput, getString(R.string.translation_hint)));
 
+        LinearLayout translationActions = new LinearLayout(this);
+        translationActions.setOrientation(LinearLayout.HORIZONTAL);
+        int actionGap = (int) (8 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams actionParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        actionParams.setMarginEnd(actionGap);
+        MaterialButton apiTranslateButton = new MaterialButton(this);
+        apiTranslateButton.setText("API");
+        apiTranslateButton.setIconResource(R.drawable.ic_translate_mt);
+        translationActions.addView(apiTranslateButton, actionParams);
+
+        MaterialButton appTranslateButton = new MaterialButton(this);
+        appTranslateButton.setText(R.string.app);
+        appTranslateButton.setIconResource(R.drawable.ic_translate_mt);
+        LinearLayout.LayoutParams appActionParams = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        translationActions.addView(appTranslateButton, appActionParams);
+        container.addView(translationActions);
+
         final AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(getString(R.string.translation_string_n, index + 1))
                 .setView(container)
                 .setPositiveButton(android.R.string.ok, null)
-                .setNeutralButton(R.string.translate, null)
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
         dialog.show();
+        DialogUtil.keepButtonsHorizontal(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             adapter.setTranslation(original, translationInput.getText().toString());
             dirty = true;
             dialog.dismiss();
         });
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
-            translateSingle(original, translationInput, dialog.getButton(AlertDialog.BUTTON_NEUTRAL));
-        });
+        apiTranslateButton.setOnClickListener(v ->
+                translateSingle(original, translationInput, apiTranslateButton));
+        appTranslateButton.setOnClickListener(v -> launchTranslationApp(original));
         showKeyboard(translationInput);
+    }
+
+    /** Opens the Android text-processing chooser so an installed translation app can handle this string. */
+    private void launchTranslationApp(String text) {
+        Intent intent = new Intent(Intent.ACTION_PROCESS_TEXT)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+                .putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true);
+        if (getPackageManager().queryIntentActivities(intent, 0).isEmpty()) {
+            toast(R.string.translation_no_services);
+            return;
+        }
+        try {
+            startActivity(Intent.createChooser(intent, getString(R.string.translation_choose_app)));
+        } catch (ActivityNotFoundException e) {
+            toast(R.string.translation_no_services);
+        }
     }
 
     /** API-translates one string and fills the edit field when done. */
@@ -475,7 +519,7 @@ public class TranslationModeActivity extends BaseActivity {
                         Collections.singletonList(text));
                 AppExecutors.runOnUiIfAlive(TranslationModeActivity.this, () -> {
                     button.setEnabled(true);
-                    button.setText(R.string.translate);
+                    button.setText("API");
                     if (!out.isEmpty()) {
                         target.setText(out.get(0));
                         target.setSelection(target.getText().length());
@@ -484,20 +528,15 @@ public class TranslationModeActivity extends BaseActivity {
             } catch (Exception e) {
                 AppExecutors.runOnUiIfAlive(TranslationModeActivity.this, () -> {
                     button.setEnabled(true);
-                    button.setText(R.string.translate);
+                    button.setText("API");
                     showError(String.valueOf(e.getMessage()));
                 });
             }
         });
     }
 
-    private LinearLayout wrap(EditText editText, String hint) {
-        LinearLayout holder = new LinearLayout(this);
-        holder.setOrientation(LinearLayout.VERTICAL);
-        holder.addView(editText, new ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        editText.setHint(hint);
-        return holder;
+    private TextInputLayout wrap(EditText editText, String hint) {
+        return UiFields.wrap(this, editText, hint, 0);
     }
 
     private void showKeyboard(EditText editText) {
@@ -652,15 +691,14 @@ public class TranslationModeActivity extends BaseActivity {
         String scope = adapter.isSelectionMode() && !adapter.getSelected().isEmpty()
                 ? getString(R.string.translation_scope_selection)
                 : getString(R.string.translation_scope_all);
-        new MaterialAlertDialogBuilder(this)
+        DialogUtil.showHorizontal(new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.translation_auto_confirm_title)
                 .setMessage(getString(R.string.translation_auto_confirm,
                         targets.size(), scope, language))
                 .setPositiveButton(R.string.translation_start, (d, w) -> startAutoTranslate(targets))
                 .setNeutralButton(R.string.translation_service_options, (d, w) ->
                         showServiceOptionsDialog(() -> startAutoTranslate(targets)))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+                .setNegativeButton(android.R.string.cancel, null));
     }
 
     private void startAutoTranslate(List<String> targets) {
@@ -1027,27 +1065,35 @@ public class TranslationModeActivity extends BaseActivity {
         root.setPadding(pad, pad / 2, pad, 0);
 
         // Query with search-history dropdown, auto-filled with the last query.
-        final MaterialAutoCompleteTextView queryView = new MaterialAutoCompleteTextView(this);
+        TextInputLayout queryLayout = UiFields.box(this, getString(R.string.translation_filter_query));
+        final MaterialAutoCompleteTextView queryView = new MaterialAutoCompleteTextView(queryLayout.getContext());
+        UiFields.ensureInputPadding(queryView);
         queryView.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_dropdown_item_1line,
                 history.stream().map(i -> i.query).toArray(String[]::new)));
         queryView.setText(last != null ? last.query : "");
-        TextInputLayout queryLayout = dropdownLayout(queryView,
-                getString(R.string.translation_filter_query));
+        queryLayout.addView(queryView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(queryLayout);
 
         // Scope dropdown: all / translated / untranslated.
         final String[] scopes = {getString(R.string.translation_scope_all),
                 getString(R.string.translation_scope_translated),
                 getString(R.string.translation_scope_untranslated)};
-        final MaterialAutoCompleteTextView scopeView = new MaterialAutoCompleteTextView(this);
+        TextInputLayout scopeLayout = UiFields.dropdownBox(this, getString(R.string.translation_filter_scope));
+        final MaterialAutoCompleteTextView scopeView = new MaterialAutoCompleteTextView(scopeLayout.getContext());
+        UiFields.ensureInputPadding(scopeView);
+        scopeView.setInputType(InputType.TYPE_NULL);
         scopeView.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_list_item_1, scopes));
         int scopeIndex = last != null ? last.status : 0;
         scopeView.setText(scopes[scopeIndex], false);
-        TextInputLayout scopeLayout = dropdownLayout(scopeView,
-                getString(R.string.translation_filter_scope));
-        root.addView(scopeLayout);
+        scopeLayout.addView(scopeView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams scopeLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        scopeLp.topMargin = Math.round(8 * getResources().getDisplayMetrics().density);
+        root.addView(scopeLayout, scopeLp);
 
         // Option checkboxes.
         LinearLayout optionsRow1 = new LinearLayout(this);
@@ -1126,21 +1172,15 @@ public class TranslationModeActivity extends BaseActivity {
     }
 
     private TextInputLayout dropdownLayout(MaterialAutoCompleteTextView view, String hint) {
-        TextInputLayout layout = new TextInputLayout(this);
-        layout.setHint(hint);
-        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        TextInputLayout layout = UiFields.dropdownBox(this, hint);
+        UiFields.ensureInputPadding(view);
         layout.addView(view, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return layout;
     }
 
     private TextInputLayout filledLayout(EditText view, String hint) {
-        TextInputLayout layout = new TextInputLayout(this);
-        layout.setHint(hint);
-        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        layout.addView(view, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return layout;
+        return UiFields.wrap(this, view, hint, 0);
     }
 
     // ------------------------------------------------------------------
@@ -1153,15 +1193,16 @@ public class TranslationModeActivity extends BaseActivity {
         int pad = (int) (16 * getResources().getDisplayMetrics().density);
         container.setPadding(pad, pad / 2, pad, 0);
 
-        final EditText findInput = new EditText(this);
-        findInput.setHint(R.string.find);
-        TextInputLayout findLayout = filledLayout(findInput, getString(R.string.find));
+        TextInputLayout findLayout = UiFields.box(this, getString(R.string.find));
+        final EditText findInput = UiFields.field(findLayout, InputType.TYPE_CLASS_TEXT);
         container.addView(findLayout);
 
-        final EditText replaceInput = new EditText(this);
-        replaceInput.setHint(R.string.replace_with);
-        TextInputLayout replaceLayout = filledLayout(replaceInput, getString(R.string.replace_with));
-        container.addView(replaceLayout);
+        TextInputLayout replaceLayout = UiFields.box(this, getString(R.string.replace_with));
+        final EditText replaceInput = UiFields.field(replaceLayout, InputType.TYPE_CLASS_TEXT);
+        LinearLayout.LayoutParams repLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        repLp.topMargin = Math.round(8 * getResources().getDisplayMetrics().density);
+        container.addView(replaceLayout, repLp);
 
         LinearLayout optionsRow1 = new LinearLayout(this);
         optionsRow1.setOrientation(LinearLayout.HORIZONTAL);
@@ -1266,19 +1307,19 @@ public class TranslationModeActivity extends BaseActivity {
                 }
             });
         }
-        builder.show();
+        DialogUtil.showHorizontal(builder);
     }
 
     private void showLanguageDialog() {
         final EditText input = new EditText(this);
         input.setText(language);
-        input.setHint(R.string.translation_language_hint);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.translation_language)
-                .setView(input)
-                .setPositiveButton(android.R.string.ok, (d, w) ->
-                        language = input.getText().toString().trim().isEmpty()
-                                ? "en" : input.getText().toString().trim())
+                .setView(UiFields.wrap(this, input, getString(R.string.translation_language_hint), 16))
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String val = input.getText() == null ? "" : input.getText().toString().trim();
+                    language = val.isEmpty() ? "en" : val;
+                })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -1286,13 +1327,13 @@ public class TranslationModeActivity extends BaseActivity {
     private void showJumpDialog() {
         final EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setHint(getString(R.string.translation_jump_hint, originals.size()));
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.translation_jump)
-                .setView(input)
+                .setView(UiFields.wrap(this, input, getString(R.string.translation_jump_hint, originals.size()), 16))
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     try {
-                        int n = Integer.parseInt(input.getText().toString().trim());
+                        String val = input.getText() == null ? "" : input.getText().toString().trim();
+                        int n = Integer.parseInt(val);
                         if (n >= 1 && n <= originals.size()) {
                             list.scrollToPosition(n - 1);
                             if (!adapter.isSelectionMode()) showEditDialog(n - 1);
@@ -1313,13 +1354,12 @@ public class TranslationModeActivity extends BaseActivity {
             finish();
             return;
         }
-        new MaterialAlertDialogBuilder(this)
+        DialogUtil.showHorizontal(new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.unsaved_changes)
                 .setMessage(R.string.save_before_exit)
                 .setPositiveButton(R.string.save, (d, w) -> saveTranslations())
                 .setNegativeButton(R.string.discard, (d, w) -> finish())
-                .setNeutralButton(android.R.string.cancel, null)
-                .show();
+                .setNeutralButton(android.R.string.cancel, null));
     }
 
     private void toast(String message) {

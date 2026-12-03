@@ -106,9 +106,9 @@
 
     <!-- JavaScript Console -->
     <string name="wp_jc_filter_all">الكل</string>
-    <string name="wp_jc_filter_log">Log</string>
-    <string name="wp_jc_filter_warn">Warn</string>
-    <string name="wp_jc_filter_error">Error</string>
+    <string name="wp_jc_filter_log">سجل</string>
+    <string name="wp_jc_filter_warn">تحذير</string>
+    <string name="wp_jc_filter_error">خطأ</string>
     <string name="wp_jc_filter_network">طلبات فاشلة</string>
     <string name="wp_jc_search_hint">ابحث في رسائل وحدة التحكم أو الروابط</string>
     <string name="wp_jc_clear">مسح</string>
