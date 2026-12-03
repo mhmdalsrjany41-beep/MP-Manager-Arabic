@@ -215,12 +215,12 @@ public class EditorSettingsActivity extends BaseActivity {
                             modelPref.setValue(models.contains(fallback) ? fallback : models.get(0));
                         }
                     }
-                    if (manual) showSnack(models.size() + " models loaded");
+                    if (manual) showSnack(getString(R.string.l10n_models_loaded, models.size()));
                 });
             });
         }
 
-        private static String formatApiKeySummary(String apiKey) {
+        private String formatApiKeySummary(String apiKey) {
             return apiKey.isEmpty() ? getString(R.string.l10n_api_key_not_set) :
                     "••••••••" + apiKey.substring(Math.max(0, apiKey.length() - 4));
         }

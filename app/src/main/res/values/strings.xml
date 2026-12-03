@@ -2981,4 +2981,5 @@ Saved in the project folder %2$s.</string>
     <string name="gh_error">Online build failed: %1$s</string>
     <string name="gh_err_401">The token is invalid or expired.</string>
     <string name="gh_err_403">GitHub refused the request (%1$d). Check the token permissions: repo and workflow.</string>
+    <string name="l10n_models_loaded">%1$d models loaded</string>
 </resources>

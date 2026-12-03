@@ -2924,4 +2924,5 @@
     <string name="gh_error">فشل التجميع عبر الإنترنت: %1$s</string>
     <string name="gh_err_401">الرمز غير صالح أو منتهي الصلاحية.</string>
     <string name="gh_err_403">رفض GitHub الطلب (%1$d). تحقق من صلاحيات الرمز: repo وworkflow.</string>
+    <string name="l10n_models_loaded">تم تحميل %1$d نموذجاً</string>
 </resources>
