@@ -94,18 +94,27 @@ public class UpdateUtil {
     }
 
     /**
-     * Automatic check for start, resume and right after an update. Runs at most once per
-     * 10 minutes, except on the first launch of a new version, which always checks.
+     * Automatic check for start, resume and right after an update. Runs on every open and every
+     * return to the app, skipping only a check that ran in the last 10 seconds or while the prompt is on screen.
      */
+    private static volatile AlertDialog SHOWN_DIALOG = null;
+
+    private static boolean updateDialogShowing() {
+        AlertDialog d = SHOWN_DIALOG;
+        return d != null && d.isShowing();
+    }
+    private static volatile long lastAutoCheckAt = 0;
+
     public static void checkIfDue(AppCompatActivity context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         String cur = "";
         try {
             cur = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
         } catch (Exception ignored) { }
-        boolean newBuild = !cur.equals(prefs.getString("lastCheckedAppVersion", ""));
         long now = System.currentTimeMillis();
-        if (!newBuild && now - prefs.getLong(PREF_LAST_CHECK_AT, 0) < 10L * 60 * 1000) return;
+        if (updateDialogShowing()) return;
+        if (now - lastAutoCheckAt < 10L * 1000) return;
+        lastAutoCheckAt = now;
         prefs.edit().putLong(PREF_LAST_CHECK_AT, now).putString("lastCheckedAppVersion", cur).apply();
         checkForUpdates(false, context);
     }
@@ -133,10 +142,7 @@ public class UpdateUtil {
                     if (toast) Extensions.showMessage(context, R.string.no_update_found);
                     return;
                 }
-                if (!toast && !TextUtils.isEmpty(lastVerChecked) && lastVerChecked.equals(release.version)
-                        && System.currentTimeMillis() - prefs.getLong(PREF_LAST_SHOWN_AT, 0) < 60L * 60 * 1000) {
-                    return;
-                }
+                if (updateDialogShowing()) return;
                 String filename = release.apkName;
                 String link = release.apkUrl;
                 Markwon markwon = Markwon.create(context);
@@ -149,6 +155,7 @@ public class UpdateUtil {
                 tv.setPadding(p, p, p, p);
 
                 MAIN_HANDLER.post(() -> {
+                    if (updateDialogShowing() || context.isFinishing() || context.isDestroyed()) return;
                     AlertDialog alertDialog = new MaterialAlertDialogBuilder(context)
                             .setTitle(rss.getString(R.string.new_ver, release.version)).setView(tv)
                             .setPositiveButton(rss.getString(R.string.update), (dialog, which) -> {
@@ -159,9 +166,10 @@ public class UpdateUtil {
                                             .startActivity(new Intent(Intent.ACTION_VIEW).setData(Uri.parse(
                                                     "https://github.com/mhmdalsrjany41-beep/MP-Manager-Arabic/releases/tag/" + release.version))))
                                     .setNeutralButton(rss.getString(android.R.string.cancel), null).create();
-                    alertDialog.setOnDismissListener(dialog -> prefs.edit()
+                    alertDialog.setOnDismissListener(dialog -> { SHOWN_DIALOG = null; prefs.edit()
                             .putString(PREF_LAST_VER_CHECKED, release.version)
-                            .putLong(PREF_LAST_SHOWN_AT, System.currentTimeMillis()).apply());
+                            .putLong(PREF_LAST_SHOWN_AT, System.currentTimeMillis()).apply(); });
+                    SHOWN_DIALOG = alertDialog;
                     alertDialog.show();
                     DialogUtil.keepButtonsHorizontal(alertDialog);
                     alertDialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnLongClickListener(v -> {
