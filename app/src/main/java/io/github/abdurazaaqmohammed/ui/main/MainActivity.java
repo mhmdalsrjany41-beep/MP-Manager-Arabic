@@ -2313,31 +2313,8 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
      * (already sorted) File[] is ready. Split out so cold start can list/sort
      * on {@link #listingExecutor} and only bind here.
      */
-    private void bindListedFolder(File folder, File[] files, boolean pane1, boolean addToHistory) {
-        clearArchivePasswordNotice(pane1);
-        // Callers pass a fully sorted array (Arrays.sort + sortFiles); the
-        // build-button scan below relies on that order for binarySearch.
-        try {
-            PreferenceManager.getDefaultSharedPreferences(this).edit()
-                    .putString(pane1 ? "last_path_1" : "last_path_2", folder.getAbsolutePath()).apply();
-        } catch (Exception ignored) {
-        }
-        // The single compile button follows the visible pane; a hidden second pane must not drive it.
-        boolean ownsBuildButton = pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false);
-        View buildButton = ownsBuildButton ? findViewById(R.id.build) : new View(this);
-        // Files may be in any user sort order, so binarySearch on them is unreliable: use a name set.
-        java.util.Set<String> projectNames = new java.util.HashSet<>();
-        for (File pf : files) if (pf != null) projectNames.add(pf.getName());
-        boolean xml;
-        boolean json = false;
-        if(projectNames.contains("AndroidManifest.xml")
-                && (projectNames.contains("classes.dex") || projectNames.contains("classes") || projectNames.contains("smali"))
-                && ((xml = projectNames.contains("resources") || projectNames.contains("res"))
-                || (json = projectNames.contains("uncompressed-files.json"))
-                || (projectNames.contains("resources.arsc")))) {
-            buildButton.setVisibility(View.VISIBLE);
-            boolean finalJson = json;
-            buildButton.setOnClickListener(v1 -> {
+    /** Shows the build options for a decompiled project folder, then builds it. */
+    private void showBuildDialog(File folder, boolean xml, boolean finalJson) {
                 BuildOptions bo = new BuildOptions();
                 LayoutInflater inflater = LayoutInflater.from(this);
                 View content = inflater.inflate(R.layout.dialog_build_options_content, null, false);
@@ -2414,11 +2391,54 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                         })
                         .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
                         .show();
-            });
+    }
+
+    private void bindListedFolder(File folder, File[] files, boolean pane1, boolean addToHistory) {
+        clearArchivePasswordNotice(pane1);
+        // Callers pass a fully sorted array (Arrays.sort + sortFiles); the
+        // build-button scan below relies on that order for binarySearch.
+        try {
+            PreferenceManager.getDefaultSharedPreferences(this).edit()
+                    .putString(pane1 ? "last_path_1" : "last_path_2", folder.getAbsolutePath()).apply();
+        } catch (Exception ignored) {
+        }
+        // The single compile button follows the visible pane; a hidden second pane must not drive it.
+        boolean ownsBuildButton = pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false);
+        View buildButton = ownsBuildButton ? findViewById(R.id.build) : new View(this);
+        // Files may be in any user sort order, so binarySearch on them is unreliable: use a name set.
+        java.util.Set<String> projectNames = new java.util.HashSet<>();
+        for (File pf : files) if (pf != null) projectNames.add(pf.getName());
+        boolean xml;
+        boolean json = false;
+        if(projectNames.contains("AndroidManifest.xml")
+                && (projectNames.contains("classes.dex") || projectNames.contains("classes") || projectNames.contains("smali"))
+                && ((xml = projectNames.contains("resources") || projectNames.contains("res"))
+                || (json = projectNames.contains("uncompressed-files.json"))
+                || (projectNames.contains("resources.arsc")))) {
+            buildButton.setVisibility(View.VISIBLE);
+            boolean finalJson = json;
+            buildButton.setOnClickListener(v1 -> showBuildDialog(folder, xml, finalJson));
         } else {
             // Always visible: outside a decompiled project it explains what to do.
             buildButton.setVisibility(View.VISIBLE);
-            buildButton.setOnClickListener(v1 -> Extensions.showMessage(this, R.string.open_project_first));
+            buildButton.setOnClickListener(v1 -> {
+                // Inside a subfolder of a decompiled project: build the project root above it.
+                File dir = folder;
+                for (int up = 0; up < 12 && dir != null; up++, dir = dir.getParentFile()) {
+                    String[] names = dir.list();
+                    if (names == null) continue;
+                    java.util.Set<String> set = new java.util.HashSet<>(java.util.Arrays.asList(names));
+                    boolean hasCode = set.contains("classes.dex") || set.contains("classes") || set.contains("smali");
+                    if (!set.contains("AndroidManifest.xml") || !hasCode) continue;
+                    boolean isXml = set.contains("resources") || set.contains("res");
+                    boolean isJson = !isXml && set.contains("uncompressed-files.json");
+                    if (isXml || isJson || set.contains("resources.arsc")) {
+                        showBuildDialog(dir, isXml, isJson);
+                        return;
+                    }
+                }
+                Extensions.showMessage(this, R.string.open_project_first);
+            });
         }
 
         // Build and attach the replacement before publishing its path. If
