@@ -373,6 +373,7 @@
     <string name="update_open_release">فتح صفحة الإصدار</string>
     <string name="updated_successfully">تم التحديث بنجاح</string>
     <string name="compile_project">تجميع المشروع</string>
+    <string name="compile_short">تجميع</string>
     <string name="build_options">خيارات التجميع</string>
     <string name="root_mode_is_disabled">وضع الروت معطل</string>
     <string name="reboot">إعادة التشغيل</string>

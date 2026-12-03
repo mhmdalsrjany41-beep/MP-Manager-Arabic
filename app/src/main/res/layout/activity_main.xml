@@ -90,7 +90,7 @@
                     android:paddingEnd="12dp"
                     android:textSize="13sp"
                     android:contentDescription="@string/compile_project"
-                    android:text="@string/compile_project"
+                    android:text="@string/compile_short"
                     app:icon="@drawable/gavel_24px"
                     app:iconSize="18dp" />
             </LinearLayout>

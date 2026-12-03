@@ -417,6 +417,7 @@
     <string name="update_open_release">Open release page</string>
     <string name="updated_successfully">Updated successfully</string>
     <string name="compile_project">Compile project</string>
+    <string name="compile_short">Compile</string>
     <string name="build_options">Build Options</string>
     <string name="root_mode_is_disabled">Root mode is disabled</string>
     <string name="reboot">Reboot</string>
