@@ -41,6 +41,8 @@ import io.noties.markwon.Markwon;
 public class UpdateUtil {
 
     public static final String PREF_LAST_VER_CHECKED = "lastVerChecked";
+    public static final String PREF_LAST_SHOWN_AT = "lastUpdateDialogAt";
+    public static final String PREF_LAST_CHECK_AT = "lastUpdateCheckAt";
     public static final String PREF_DOWNLOAD_ID = "downloadId";
     public static final String PREF_PENDING_VERSION = "pendingUpdateVersion";
 
@@ -90,6 +92,23 @@ public class UpdateUtil {
         String changelog;
     }
 
+    /**
+     * Automatic check for start, resume and right after an update. Runs at most once per
+     * 10 minutes, except on the first launch of a new version, which always checks.
+     */
+    public static void checkIfDue(AppCompatActivity context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String cur = "";
+        try {
+            cur = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (Exception ignored) { }
+        boolean newBuild = !cur.equals(prefs.getString("lastCheckedAppVersion", ""));
+        long now = System.currentTimeMillis();
+        if (!newBuild && now - prefs.getLong(PREF_LAST_CHECK_AT, 0) < 10L * 60 * 1000) return;
+        prefs.edit().putLong(PREF_LAST_CHECK_AT, now).putString("lastCheckedAppVersion", cur).apply();
+        checkForUpdates(false, context);
+    }
+
     public static void checkForUpdates(boolean toast, AppCompatActivity context) {
         Resources rss = context.getResources();
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
@@ -113,7 +132,8 @@ public class UpdateUtil {
                     if (toast) Extensions.showMessage(context, R.string.no_update_found);
                     return;
                 }
-                if (!toast && !TextUtils.isEmpty(lastVerChecked) && lastVerChecked.equals(release.version)) {
+                if (!toast && !TextUtils.isEmpty(lastVerChecked) && lastVerChecked.equals(release.version)
+                        && System.currentTimeMillis() - prefs.getLong(PREF_LAST_SHOWN_AT, 0) < 60L * 60 * 1000) {
                     return;
                 }
                 String filename = release.apkName;
@@ -139,7 +159,8 @@ public class UpdateUtil {
                                                     "https://github.com/mhmdalsrjany41-beep/MP-Manager-Arabic/releases/tag/" + release.version))))
                                     .setNeutralButton(rss.getString(android.R.string.cancel), null).create();
                     alertDialog.setOnDismissListener(dialog -> prefs.edit()
-                            .putString(PREF_LAST_VER_CHECKED, release.version).apply());
+                            .putString(PREF_LAST_VER_CHECKED, release.version)
+                            .putLong(PREF_LAST_SHOWN_AT, System.currentTimeMillis()).apply());
                     alertDialog.show();
                     alertDialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnLongClickListener(v -> {
                         Extensions.showMessage(context, link);
@@ -303,6 +324,10 @@ public class UpdateUtil {
         conn.setRequestProperty("User-Agent",
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 Edg/128.0.0.0");
         conn.setRequestProperty("Accept", "application/vnd.github+json");
+        conn.setRequestProperty("Cache-Control", "no-cache");
+        conn.setUseCaches(false);
+        conn.setConnectTimeout(15000);
+        conn.setReadTimeout(20000);
         return conn;
     }
 }

@@ -244,6 +244,7 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     private boolean systemTheme;
     public int theme;
     private boolean checkForUpdates;
+    private boolean updateCheckReady;
     private File[] currentPane1Files;
     private File[] currentPane2Files;
     private List<ZipEntryInfo> currentPane1ZipEntries;
@@ -1672,7 +1673,8 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
             if ((checkForUpdates = settings.getBoolean("checkForUpdates", true))) {
                 runWhenIdle(() -> {
                     try {
-                        UpdateUtil.checkForUpdates(false, MainActivity.this);
+                        UpdateUtil.checkIfDue(MainActivity.this);
+                        updateCheckReady = true;
                         } catch (Exception ignored) {
                     }
                 }, 2500);
@@ -3947,6 +3949,9 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
     @Override
     protected void onResume() {
         super.onResume();
+        if (checkForUpdates && updateCheckReady) {
+            try { UpdateUtil.checkIfDue(this); } catch (Exception ignored) { }
+        }
         checkPendingEditorResult(getIntent());
         isBackPressedToExit = false;
         handler.removeCallbacks(resetExitPrompt);
