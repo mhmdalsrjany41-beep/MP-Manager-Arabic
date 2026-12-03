@@ -39,8 +39,8 @@ def tap(sub, wait=3):
     log.write('NOT FOUND %s\n' % sub); log.flush()
     return False
 LANG = __import__('sys').argv[1] if len(__import__('sys').argv) > 1 else 'en'
-L = {'en': dict(view='View', build='Compile project', sign='Sign APK', dl='Download'),
-     'ar': dict(view='عرض', build='تجميع', sign='توقيع APK', dl='Download')}[LANG]
+L = {'en': dict(view='View', build='Compile project', sign='Sign the APK', dl='Download'),
+     'ar': dict(view='عرض', build='تجميع', sign='توقيع ملف APK', dl='Download')}[LANG]
 shot('start')
 tap(L['dl'])
 shot('download-folder')
