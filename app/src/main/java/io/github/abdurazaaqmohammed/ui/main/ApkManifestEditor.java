@@ -449,9 +449,8 @@ public class ApkManifestEditor {
         autosign.setOnCheckedChangeListener((buttonView, isChecked) -> settings.edit().putBoolean("autosign", sign[0] = isChecked).apply());
         quickEditDialog.findViewById(R.id.sign_settings).setOnClickListener(uiHelper.showSignSettingsDialog());
 
-        AlertDialog menuDialog = dialogUtil.getDialogBuilder()
-                .setTitle((rss.getString(R.string.me_fast_attrs)))
-                .setPositiveButton(rss.getString(R.string.save), (dialog, which) -> {
+        final boolean[] installAfter = {false};
+        android.content.DialogInterface.OnClickListener saveHandler = (dialog, which) -> {
                     CharSequence pkgNameInputText = pkgNameInput != null ? pkgNameInput.getText() : null;
                     String pkgNameSelected = TextUtils.isEmpty(pkgNameInputText) ? "" : pkgNameInputText.toString().trim();
                     boolean pkgNameChanged = !pkgNameSelected.isEmpty() && (!finalPkgName.equals(pkgNameSelected));
@@ -563,6 +562,7 @@ public class ApkManifestEditor {
                                         if(sign[0]) wrapper[0].signApk(apkFile);
                                         pm.dismiss();
                                         context.handler.post(context::reloadCurrentFolder);
+                                        if (installAfter[0]) context.handler.post(() -> io.github.abdurazaaqmohammed.feature.apk.InstallUtil.installApkWithDialog(context, apkFile));
                                         return true;
                                     } catch (Exception e) {
                                         pm.dismiss();
@@ -576,7 +576,11 @@ public class ApkManifestEditor {
                         doEdit.run();
                     }); else doEdit.run();
 
-                })
+        };
+        AlertDialog menuDialog = dialogUtil.getDialogBuilder()
+                .setTitle((rss.getString(R.string.me_fast_attrs)))
+                .setPositiveButton(rss.getString(R.string.save_as_modified_apk), (d, w) -> { installAfter[0] = false; saveHandler.onClick(d, w); })
+                .setNeutralButton(rss.getString(R.string.install), (d, w) -> { installAfter[0] = true; saveHandler.onClick(d, w); })
                 .setNegativeButton(android.R.string.cancel, null)
                 .setView(quickEditDialog)
                 .create();

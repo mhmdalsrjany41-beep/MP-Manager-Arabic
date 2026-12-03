@@ -2896,4 +2896,5 @@ The stub application is replaced with the real one found in the dump and all inj
     <string name="single_pane_continue">Continue</string>
     <string name="decompile_ok">OK</string>
     <string name="open_project_first">Open a decompiled project folder first</string>
+    <string name="save_as_modified_apk">Save as modified APK</string>
 </resources>
