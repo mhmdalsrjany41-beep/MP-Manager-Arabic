@@ -2325,13 +2325,16 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
         // The single compile button follows the visible pane; a hidden second pane must not drive it.
         boolean ownsBuildButton = pane1 || PreferenceManager.getDefaultSharedPreferences(this).getBoolean("dual_pane", false);
         View buildButton = ownsBuildButton ? findViewById(R.id.build) : new View(this);
+        // Files may be in any user sort order, so binarySearch on them is unreliable: use a name set.
+        java.util.Set<String> projectNames = new java.util.HashSet<>();
+        for (File pf : files) if (pf != null) projectNames.add(pf.getName());
         boolean xml;
         boolean json = false;
-        if(Arrays.binarySearch(files, new File(folder, "AndroidManifest.xml")) >= 0
-                && (Arrays.binarySearch(files, new File(folder, "classes.dex")) >= 0 || Arrays.binarySearch(files, new File(folder, "classes")) >= 0 || Arrays.binarySearch(files, new File(folder, "smali")) >= 0)
-                && ((xml = Arrays.binarySearch(files, new File(folder, "resources")) >= 0 || Arrays.binarySearch(files, new File(folder, "res")) >= 0)
-                || (json = Arrays.binarySearch(files, new File(folder, "uncompressed-files.json")) >= 0)
-                || (Arrays.binarySearch(files, new File(folder, "resources.arsc")) >= 0))) {
+        if(projectNames.contains("AndroidManifest.xml")
+                && (projectNames.contains("classes.dex") || projectNames.contains("classes") || projectNames.contains("smali"))
+                && ((xml = projectNames.contains("resources") || projectNames.contains("res"))
+                || (json = projectNames.contains("uncompressed-files.json"))
+                || (projectNames.contains("resources.arsc")))) {
             buildButton.setVisibility(View.VISIBLE);
             boolean finalJson = json;
             buildButton.setOnClickListener(v1 -> {
@@ -2395,6 +2398,8 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                                         logger.close();
                                         if(sign[0]) wrapper[0].signApk(bo.outputFile);
                                         pm.dismiss();
+                                        handler.post(() -> Extensions.showMessage(MainActivity.this,
+                                                getString(R.string.project_built, bo.outputFile.getName())));
                                         handler.post(this::reloadCurrentFolder);
                                     } catch (Exception e) {
                                         pm.dismiss();
