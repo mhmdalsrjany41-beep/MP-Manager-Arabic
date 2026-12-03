@@ -3039,4 +3039,5 @@ Saved in the project folder %2$s.</string>
     <string name="pt_info_risky">Dangerous permissions: %1$d</string>
     <string name="pt_info_packages">Main code packages (smali files)</string>
     <string name="pt_info_native">Native libraries: %1$d</string>
+    <string name="build_unsupported_layout">This folder cannot be rebuilt here: its resources folder has no values/public.xml. It was probably decompiled with another tool (for example Apktool M or MT Manager) or only partly decompiled. Decompile the APK again with this app using the Decompile button, then edit and build.</string>
 </resources>

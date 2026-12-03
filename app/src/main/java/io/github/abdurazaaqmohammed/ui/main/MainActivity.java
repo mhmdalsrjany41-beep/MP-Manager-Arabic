@@ -2315,8 +2315,27 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
      * (already sorted) File[] is ready. Split out so cold start can list/sort
      * on {@link #listingExecutor} and only bind here.
      */
+    /** True when a resources folder holds values/public.xml, as written by this app's decompiler. */
+    private static boolean hasPublicXml(File dir, int depth) {
+        if (dir == null || !dir.isDirectory() || depth > 5) return false;
+        File[] fs = dir.listFiles();
+        if (fs == null) return false;
+        for (File f : fs) {
+            if (f.isFile() && f.getName().equals("public.xml") && dir.getName().equals("values")) return true;
+            if (f.isDirectory() && hasPublicXml(f, depth + 1)) return true;
+        }
+        return false;
+    }
+
     /** Shows the build options for a decompiled project folder, then builds it. */
     private void showBuildDialog(File folder, boolean xml, boolean finalJson) {
+        if (xml && !hasPublicXml(new File(folder, "resources"), 0)) {
+            // Folders from other tools (apktool style res/ or a partial decode) cannot be rebuilt by this engine.
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setMessage(R.string.build_unsupported_layout)
+                    .setPositiveButton(R.string.gh_ok, null).show();
+            return;
+        }
                 BuildOptions bo = new BuildOptions();
                 LayoutInflater inflater = LayoutInflater.from(this);
                 View content = inflater.inflate(R.layout.dialog_build_options_content, null, false);

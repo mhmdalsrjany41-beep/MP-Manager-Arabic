@@ -2982,4 +2982,5 @@
     <string name="pt_info_risky">صلاحيات خطرة: %1$d</string>
     <string name="pt_info_packages">أهم حزم الشيفرة (ملفات smali)</string>
     <string name="pt_info_native">المكتبات الأصلية: %1$d</string>
+    <string name="build_unsupported_layout">لا يمكن تجميع هذا المجلد هنا: مجلد الموارد لا يحتوي على values/public.xml. غالباً فُكّ بأداة أخرى (مثل Apktool M أو MT Manager) أو فُكّ جزئياً. فكّ ملف APK من جديد بهذا التطبيق بزر «تفكيك»، ثم عدّل وجمّع.</string>
 </resources>
