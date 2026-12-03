@@ -2986,4 +2986,17 @@ Saved in the project folder %2$s.</string>
     <string name="gh_signed_note">Signed with your signing key (v1, v2, v3, zipalign). Builds stay updatable as long as you use the same key.</string>
     <string name="gh_sign_failed">Signing failed (%1$s). The APK keeps the GitHub debug signature and may not update an older build.</string>
     <string name="gh_not_signed">Signing was skipped. The APK keeps the GitHub debug signature and may not update an older build.</string>
+    <string name="sk_title">Signing key</string>
+    <string name="sk_help">APKs you build or edit are signed with this key. By default a strong private key is created on this device the first time you sign. The old shared key bundled with the app stays available for APKs that were signed with it. An APK signed with a different key cannot update the installed app: uninstall it first, which deletes its data.</string>
+    <string name="sk_status_default">Current key: the old shared key bundled with the app</string>
+    <string name="sk_status_private">Current key: the private key of this device</string>
+    <string name="sk_status_custom">Current key: a key you imported</string>
+    <string name="sk_create">Create a new private key</string>
+    <string name="sk_use_default">Use the old bundled key</string>
+    <string name="sk_create_confirm">Create a new private key for this device and use it for signing? Apps signed with your current key can no longer be updated by APKs signed with the new key. Back up the key first if you need it, it cannot be recovered.</string>
+    <string name="sk_created">Private key created and selected</string>
+    <string name="sk_failed">Could not create the key: %1$s</string>
+    <string name="sk_default_selected">The old bundled key is selected</string>
+    <string name="project_built_signed">Built and signed: %1$s</string>
+    <string name="project_built_unsigned">Built, not signed: %1$s. Sign it before installing.</string>
 </resources>

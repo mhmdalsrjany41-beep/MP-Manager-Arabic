@@ -2378,7 +2378,7 @@ public class MainActivity extends BaseActivity implements PaneNavigationControll
                                         if(sign[0]) wrapper[0].signApk(bo.outputFile);
                                         pm.dismiss();
                                         handler.post(() -> Extensions.showMessage(MainActivity.this,
-                                                getString(R.string.project_built, bo.outputFile.getName())));
+                                                getString(sign[0] ? R.string.project_built_signed : R.string.project_built_unsigned, bo.outputFile.getName())));
                                         handler.post(this::reloadCurrentFolder);
                                     } catch (Exception e) {
                                         pm.dismiss();

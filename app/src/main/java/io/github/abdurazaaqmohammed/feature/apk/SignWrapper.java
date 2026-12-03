@@ -124,6 +124,7 @@ public class SignWrapper {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
         String keyPath;
         try {
+            PrivateKeyMaker.ensureDefault(activity);
             keyPath = prefs.getString("keyPath", FileUtils.getDebugKeystore(activity).getPath());
         } catch (IOException e) {
             Extensions.showMessage(activity, activity.getString(R.string.sig_default_key_failed, String.valueOf(e.getMessage())));

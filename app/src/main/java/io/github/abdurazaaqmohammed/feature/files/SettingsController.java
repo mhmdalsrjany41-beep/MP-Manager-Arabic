@@ -425,6 +425,7 @@ public class SettingsController {
 
         setupShortcutsSettings(settingsDialog);
         setupGithubTokenSettings(settingsDialog);
+        setupSigningKeySettings(settingsDialog);
         setupClearCache(settingsDialog);
 
         settingsDialog.findViewById(R.id.about).setOnClickListener(v -> new UIHelper(activity).showAboutDialog());
@@ -453,6 +454,40 @@ public class SettingsController {
             et.setText("");
             refresh.run();
             io.github.codehasan.colorpicker.extensions.Extensions.showMessage(activity, activity.getString(R.string.gh_token_removed));
+        });
+    }
+
+    private void setupSigningKeySettings(ViewFinder root) {
+        TextView status = root.findViewById(R.id.signingKeyStatus);
+        MaterialButton create = root.findViewById(R.id.btnSigningKeyCreate);
+        MaterialButton def = root.findViewById(R.id.btnSigningKeyDefault);
+        if (status == null || create == null || def == null) return;
+        Runnable refresh = () -> status.setText(
+                io.github.abdurazaaqmohammed.feature.apk.PrivateKeyMaker.isActive(activity) ? R.string.sk_status_private
+                        : io.github.abdurazaaqmohammed.feature.apk.PrivateKeyMaker.usesBundled(activity) ? R.string.sk_status_default
+                        : R.string.sk_status_custom);
+        new Thread(() -> { io.github.abdurazaaqmohammed.feature.apk.PrivateKeyMaker.ensureDefault(activity); activity.runOnUiThread(refresh); }, "key-ensure").start();
+        refresh.run();
+        create.setOnClickListener(v -> new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
+                .setMessage(R.string.sk_create_confirm)
+                .setPositiveButton(android.R.string.ok, (d, w) -> new Thread(() -> {
+                    try {
+                        io.github.abdurazaaqmohammed.feature.apk.PrivateKeyMaker.create(activity);
+                        activity.runOnUiThread(() -> {
+                            refresh.run();
+                            io.github.codehasan.colorpicker.extensions.Extensions.showMessage(activity, activity.getString(R.string.sk_created));
+                        });
+                    } catch (Exception e) {
+                        activity.runOnUiThread(() -> io.github.codehasan.colorpicker.extensions.Extensions.showMessage(
+                                activity, activity.getString(R.string.sk_failed, String.valueOf(e.getMessage()))));
+                    }
+                }, "key-maker").start())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show());
+        def.setOnClickListener(v -> {
+            io.github.abdurazaaqmohammed.feature.apk.PrivateKeyMaker.useBundled(activity);
+            refresh.run();
+            io.github.codehasan.colorpicker.extensions.Extensions.showMessage(activity, activity.getString(R.string.sk_default_selected));
         });
     }
 

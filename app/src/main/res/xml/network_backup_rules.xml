@@ -5,4 +5,5 @@
         <exclude domain="sharedpref" path="github_build_prefs.xml" />
     <!-- Disposable editor work must not enter cloud/device backups. -->
     <exclude domain="file" path="dex_workspaces/" />
+    <exclude domain="file" path="keys/" />
 </full-backup-content>

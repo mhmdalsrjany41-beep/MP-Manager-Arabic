@@ -2929,4 +2929,17 @@
     <string name="gh_signed_note">تم التوقيع بمفتاح التوقيع الخاص بك (v1 وv2 وv3 مع zipalign). تبقى النسخ قابلة للتحديث ما دمت تستخدم المفتاح نفسه.</string>
     <string name="gh_sign_failed">فشل التوقيع (%1$s). يحتفظ الملف بتوقيع GitHub التجريبي وقد لا يحدّث نسخة أقدم.</string>
     <string name="gh_not_signed">تم تخطي التوقيع. يحتفظ الملف بتوقيع GitHub التجريبي وقد لا يحدّث نسخة أقدم.</string>
+    <string name="sk_title">مفتاح التوقيع</string>
+    <string name="sk_help">تُوقَّع ملفات APK التي تبنيها أو تعدّلها بهذا المفتاح. افتراضياً يُنشأ مفتاح خاص قوي على هذا الجهاز عند أول توقيع. يبقى المفتاح القديم المشترك المضمّن في التطبيق متاحاً لملفات APK التي وُقّعت به. لا يمكن لملف APK موقّع بمفتاح مختلف أن يحدّث التطبيق المثبّت: يجب حذف التطبيق أولاً، وهذا يمسح بياناته.</string>
+    <string name="sk_status_default">المفتاح الحالي: المفتاح القديم المشترك المضمّن في التطبيق</string>
+    <string name="sk_status_private">المفتاح الحالي: المفتاح الخاص بهذا الجهاز</string>
+    <string name="sk_status_custom">المفتاح الحالي: مفتاح استوردته</string>
+    <string name="sk_create">إنشاء مفتاح خاص جديد</string>
+    <string name="sk_use_default">استخدام المفتاح القديم المضمّن</string>
+    <string name="sk_create_confirm">هل تريد إنشاء مفتاح خاص جديد لهذا الجهاز واستخدامه في التوقيع؟ لن يمكن تحديث التطبيقات الموقّعة بمفتاحك الحالي بملفات APK موقّعة بالمفتاح الجديد. لا يمكن استرجاع المفتاح بعد استبداله.</string>
+    <string name="sk_created">تم إنشاء المفتاح الخاص واختياره</string>
+    <string name="sk_failed">تعذّر إنشاء المفتاح: %1$s</string>
+    <string name="sk_default_selected">تم اختيار المفتاح القديم المضمّن</string>
+    <string name="project_built_signed">تم التجميع والتوقيع: %1$s</string>
+    <string name="project_built_unsigned">تم التجميع دون توقيع: %1$s. وقّعه قبل التثبيت.</string>
 </resources>
